@@ -1,0 +1,259 @@
+﻿@using RMS.Utility.Models;
+@model RMS.Utility.Models.ComplaintVM
+@{
+    ViewData["Title"] = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+	ComplaintsList cl = ViewBag.ComplaintList;
+	ResidenceRequest ul = ViewBag.UnitList;
+}
+
+ 
+	<!-- breadcrumb -->
+	<div class="breadcrumb-header justify-content-between">
+		<div class="left-content">
+			<span class="main-content-title mg-b-0 mg-b-lg-1">All Complain</span>
+		</div>
+		<div class="justify-content-center mt-2">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Complain</a></li>
+				<li class="breadcrumb-item active" aria-current="page">List</li>
+			</ol>
+		</div>
+	</div>
+	<!-- /breadcrumb -->
+
+	<div class="row">
+		<div class="col-12 col-sm-12">
+			<div class="card">
+				<div class="card-header">
+					<h4 class="card-title">Complain </h4>
+					@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+				</div>
+
+				<div class="card-body pt-0">
+					<div class="card-body">
+					<form asp-action="List" asp-controller="Complaint" method="get">
+							<div class="row">
+								<input value="true" type="hidden" id="byFilter" name="byFilter" />
+								<div class="col-md-2">
+									<label class="form-label">From Date <span class="mx-2 text-danger">*</span></label>
+									<div class="input-group">
+										<div class="input-group-text">
+											<i class="far fa-calendar"></i>
+										</div>
+										<input class="form-control" asp-for="FromDate" type="date" placeholder="DD/MM/YYYY">
+									</div>
+								</div>
+								<div class="col-md-2">
+									<label class="form-label">To Date <span class="mx-2 text-danger">*</span></label>
+									<div class="input-group">
+										<div class="input-group-text">
+											<i class="far fa-calendar"></i>
+										</div>
+										<input class="form-control" asp-for="ToDate" type="date" placeholder="DD/MM/YYYY">
+									</div>
+								</div>
+
+							@*	@if (Model.Building != Guid.Empty)
+								{
+									<div class="col-md-2">
+										<label class="form-label">Building  </label>
+										<select asp-for="Building" id="Building" onchange="fununitcall()" class="SlectBox form-control">
+											<option value="">All Building</option>
+
+											@foreach (var item in ul.ResBuilding)
+											{
+
+												<option value="@item.BuildingId">@item.BuildingName (@item.BuildingPrefix)</option>
+
+											}
+
+										</select>
+									</div>
+								}
+								else
+								{
+									<div class="col-md-2">
+										<label class="form-label">Building  </label>
+										<select asp-for="Building" id="Building" onchange="fununitcall()" class="SlectBox form-control">
+											<option value="">All Building</option>
+											@if (ul != null)
+											{
+												@foreach (var item in ul.ResBuilding)
+												{
+
+													<option value="@item.BuildingId">@item.BuildingName (@item.BuildingPrefix)</option>
+
+												}
+
+											}
+
+										</select>
+									</div>
+								}
+
+
+
+								<div class="col-md-2">
+									<label class="form-label">Unit   </label>
+									<select asp-for="Unit" id="Unit" name="Unit" class="form-control">
+										<option value="">All Unit</option>
+
+
+									</select>
+
+								</div>*@
+
+								<div class="col-md-2">
+									<label class="form-label">Status  </label>
+									<select asp-for="ListStatus" id="ListStatus" class="SlectBox form-control">
+										<option value="">All Status</option>
+									<option value="@StatusModel.Pending">@StatusModel.Pending</option>
+									<option value="@StatusModel.Processing">@StatusModel.Processing</option>
+									<option value="@StatusModel.Finished">@StatusModel.Finished</option>
+									</select>
+								</div>
+
+
+
+								<div class="col-md-1">
+									<button class="btn btn-primary" type="submit">
+
+										<span>Filter</span>
+
+									</button>
+								</div>
+							</div>
+
+						</form>
+					</div>
+					<div class="table-responsive  export-table">
+						<table id="file-datatable" class="table table-bordered text-nowrap key-buttons border-bottom">
+							<thead>
+								<tr>
+									<th class="border-bottom-0">Name</th>
+									<th class="border-bottom-0">Phone Number</th>
+									<th class="border-bottom-0">Unit</th>
+									<th class="border-bottom-0">Complain</th>
+									<th class="border-bottom-0">Description</th>
+									<th class="border-bottom-0">Status</th>									
+									<th class="border-bottom-0">Open Date</th>									
+									<th class="border-bottom-0">Close Date</th>									
+									<th class="border-bottom-0">Files</th>
+									<th class="border-bottom-0">Action</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var item in cl.Items)
+								{
+									<tr>
+										<td>@(item.User != null ? item.User.FirstName + " " + item.User.LastName : "-")</td>
+										<td>@(item.User != null ? item.User.PhoneNumber : "-")</td>
+										<td>@item.UnitNumber</td>
+										<td>@item.Subject</td>
+										<td>@item.Message</td>
+										<td>
+											@{
+												if(item.Status == StatusModel.Pending)
+												{
+													<span class="badge badge-danger">@item.Status</span>
+												}
+												if (item.Status == StatusModel.Processing)
+												{
+													<span class="badge badge-warning">@item.Status</span>
+												}
+												if (item.Status == StatusModel.Finished)
+												{
+													<span class="badge badge-success">@item.Status</span>
+												}
+											}
+											
+											</td>
+										<td>@item.DateCreated</td>
+										<td>
+											@if(DateTime.Parse(item.DateModified).Year !=0001)
+											{											
+											  @item.DateModified
+											}
+										</td>
+										
+										<td>
+											@if (@item.ComplaintDocs.Count != 0)
+											{
+												@foreach (var file in @item.ComplaintDocs)
+												{
+													<span>
+														<a style="margin-top:10px;" class="btn btn-primary btn-xs" target="_blank" href="/Complaint/GetDocumentById?id=@file.ComplaintDocId"><span class="icon icon-paperclip"></span> @(file.FileName.Length >= 10 ? file.FileName.Substring(0, 10) : file.FileName)</a>
+													</span>
+												}
+											}
+										</td>
+
+										<td class="">
+											<a class="btn btn-success btn-sm br-5 me-2" asp-controller="Complaint" asp-action="Add" asp-route-cId="@item.ComplaintId">
+												<i>
+													<svg class="table-edit" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg>
+												</i>
+											</a>
+											@*<a class="btn btn-danger btn-sm br-5" asp-controller="Complaint" asp-action="DeleteComplaint" asp-route-cId="@item.ComplaintId">
+												<i>
+													<svg class="table-delete" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4h-3.5z"></path></svg>
+												</i>
+											</a>*@
+										</td>
+									</tr>
+								}
+
+
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript">
+	function popupcall(img, date) {
+		$('#proofdate').text(date);
+		document.getElementById("proofimg").src = "data:image;base64," + img;
+	}
+
+	function fununitcall() {
+		var value = 0;
+		if ($('#Building').val() != "") {
+			value = $('#Building').val();
+		}
+
+		$.ajax({
+			type: "POST",
+			url: "AjaxMethod",
+			data: { buildingId: value },
+			success: function (response) {
+
+				PopulateDropDown('#Unit', response);
+			},
+			failure: function (response) {
+				alert(response.responseText);
+			},
+			error: function (response) {
+				alert(response.responseText);
+			}
+		});
+	}
+
+	function PopulateDropDown(dropDownId, list) {
+		$("#Unit").html('');
+		$("#Unit").append('<option value="0">All Unit</option>');
+		if (list != null && list.length > 0) {
+
+			for (let i = 0; i < list.length; i++) {
+
+				$("#Unit").append('<option value="' + list[i].unitId + '">' + list[i].unitPrefix + '</option>');
+
+			}
+
+		}
+	}
+</script>

@@ -1,0 +1,430 @@
+﻿@{
+    ViewData["Title"] = "Index";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+    RMS.Web.SuperAdminResponse superAdmin = @ViewBag.SuperAdmin;
+    RMS.Web.ManagementAdminResponse managementAdmin = @ViewBag.ManagementAdmin;
+}
+
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+    <div class="left-content">
+        <span class="main-content-title mg-b-0 mg-b-lg-1">
+            <strong>
+                @{
+                    if (@ViewBag.Role == "ManagementAdmin")
+                    {
+                        @ViewBag.ResidenceName
+                    }
+                }
+            </strong> DASHBOARD
+        </span>
+    </div>
+    <div class="justify-content-center mt-2">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Dashboard</a></li>
+            <li class="breadcrumb-item active" aria-current="page">Index</li>
+        </ol>
+    </div>
+</div>
+<!-- /breadcrumb -->
+@if (@ViewBag.Role == "ManagementAdmin")
+{
+    <!-- row -->
+    <div class="row">
+        <div class="col-md-12">
+                <div class="row">
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                                            <a asp-controller="Unit" asp-action="List">
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="ps-4 pt-4 pe-3 pb-4">
+                                    <div class="">
+                                        <h6 class="mb-2 tx-12 ">Total Building Count</h6>
+                                    </div>
+                                    <div class="pb-0 mt-0">
+                                        <div class="d-flex">
+
+                                            <h4 class="tx-20 font-weight-semibold mb-2">@managementAdmin.BuildingCount</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="circle-icon bg-primary-transparent text-center align-self-center overflow-hidden">
+                                    <i class="fe fe-users tx-16 text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                                            </a>
+
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="User" asp-action="List">
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="ps-4 pt-4 pe-3 pb-4">
+                                    <div class="">
+                                        <h6 class="mb-2 tx-12">Total Users Count</h6>
+                                    </div>
+                                    <div class="pb-0 mt-0">
+                                        <div class="d-flex">
+                                            <h4 class="tx-20 font-weight-semibold mb-2">@managementAdmin.UserCount</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="circle-icon bg-info-transparent text-center align-self-center overflow-hidden">
+                                    <i class="fe fe-sliders tx-16 text-info"></i>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="ServiceProvider" asp-action="List">
+                            <div class="row">
+                                <div class="col-8">
+                                    <div class="ps-4 pt-4 pe-3 pb-4">
+                                        <div class="">
+                                            <h6 class="mb-2 tx-12">Total Service Providers Count</h6>
+                                        </div>
+                                        <div class="pb-0 mt-0">
+                                            <div class="d-flex">
+                                                <h4 class="tx-22 font-weight-semibold mb-2">@managementAdmin.ServiceProviderCount</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="circle-icon bg-warning-transparent text-center align-self-center overflow-hidden">
+                                        <i class="fe fe-user-x tx-16 text-warning"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                </div>
+                <div class="row">
+                <div class="justify-content-center mt-2">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item tx-15"><a href="javascript:void(0);">  <strong>Notification Request  </strong></a></li>
+
+                    </ol>
+                </div>
+                </div>
+                <div class="row">
+                
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="Unit" asp-action="UnitRequest">
+                            <div class="row">
+                                <div class="col-8">
+                                    <div class="ps-4 pt-4 pe-3 pb-4">
+                                        <div class="">
+                                            <h6 class="mb-2 tx-12 ">Total Unit Request Count </h6>
+                                        </div>
+                                        <div class="pb-0 mt-0">
+                                            <div class="d-flex">
+
+                                                <h4 class="tx-20 font-weight-semibold mb-2">@managementAdmin.UserUnitCount</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="circle-icon bg-primary-transparent text-center align-self-center overflow-hidden">
+                                        <i class="fe fe-users tx-16 text-primary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+
+                    </div>
+                </div>                                
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="FacilityBooking" asp-action="List">
+                            <div class="row">
+                                <div class="col-8">
+                                    <div class="ps-4 pt-4 pe-3 pb-4">
+                                        <div class="">
+                                            <h6 class="mb-2 tx-12">Total Facility Request Count</h6>
+                                        </div>
+                                        <div class="pb-0 mt-0">
+                                            <div class="d-flex">
+                                                <h4 class="tx-22 font-weight-semibold mb-2">@managementAdmin.FacilityCount</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="circle-icon bg-warning-transparent text-center align-self-center overflow-hidden">
+                                        <i class="fe fe-user-x tx-16 text-warning"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="Accounts" asp-action="AccountList">
+                            <div class="row">
+                                <div class="col-8">
+                                    <div class="ps-4 pt-4 pe-3 pb-4">
+                                        <div class="">
+                                            <h6 class="mb-2 tx-12">Total Payment Request Count</h6>
+                                        </div>
+                                        <div class="pb-0 mt-0">
+                                            <div class="d-flex">
+                                                <h4 class="tx-22 font-weight-semibold mb-2">@managementAdmin.PaymentCount</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="circle-icon bg-warning-transparent text-center align-self-center overflow-hidden">
+                                        <i class="fe fe-user-x tx-16 text-warning"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                </div>
+                <div class="row">
+                <div class="justify-content-center mt-2">
+                    <ol class="breadcrumb">
+                        <li class="breadcrumb-item tx-15"><a href="javascript:void(0);"> <strong>Notification Status </strong></a></li>
+
+                    </ol>
+                </div>
+                </div>
+                <div class="row">
+                
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="Complaint" asp-action="List">
+                            <div class="row">
+                                <div class="col-8">
+                                    <div class="ps-4 pt-4 pe-3 pb-4">
+                                        <div class="">
+                                            <h6 class="mb-2 tx-12">Total Pending Complaint Count</h6>
+                                        </div>
+                                        <div class="pb-0 mt-0">
+                                            <div class="d-flex">
+                                                <h4 class="tx-20 font-weight-semibold mb-2">@managementAdmin.PendingComplaint</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="circle-icon bg-secondary-transparent text-center align-self-center overflow-hidden">
+                                        <i class="fe fe-server tx-16 text-secondary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>                
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="Technician" asp-action="List">
+                            <div class="row">
+                                <div class="col-8">
+                                    <div class="ps-4 pt-4 pe-3 pb-4">
+                                        <div class="">
+                                            <h6 class="mb-2 tx-12">Total Pending Task Count</h6>
+                                        </div>
+                                        <div class="pb-0 mt-0">
+                                            <div class="d-flex">
+                                                <h4 class="tx-20 font-weight-semibold mb-2">@managementAdmin.TaskPendingCount</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="circle-icon bg-info-transparent text-center align-self-center overflow-hidden">
+                                        <i class="fe fe-sliders tx-16 text-info"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card sales-card">
+                        <a asp-controller="Technician" asp-action="List">
+                            <div class="row">
+                                <div class="col-8">
+                                    <div class="ps-4 pt-4 pe-3 pb-4">
+                                        <div class="">
+                                            <h6 class="mb-2 tx-12">Total Processing Task Count</h6>
+                                        </div>
+                                        <div class="pb-0 mt-0">
+                                            <div class="d-flex">
+                                                <h4 class="tx-20 font-weight-semibold mb-2">@managementAdmin.TaskProcessCount</h4>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-4">
+                                    <div class="circle-icon bg-secondary-transparent text-center align-self-center overflow-hidden">
+                                        <i class="fe fe-server tx-16 text-secondary"></i>
+                                    </div>
+                                </div>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+
+}
+
+@if (@ViewBag.Role == "SuperAdministrator")
+{
+    <!-- row -->
+    <div class="row">
+        <div class="col-md-12">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="card sales-card">
+                          <a asp-controller="Residence" asp-action="List">
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="ps-4 pt-4 pe-3 pb-4">
+                                    <div class="">
+                                        <h6 class="mb-2 tx-12 ">Total Residence</h6>
+                                    </div>
+                                    <div class="pb-0 mt-0">
+                                        <div class="d-flex">
+                                            <h4 class="tx-20 font-weight-semibold mb-2">@superAdmin.ResidencyCount</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="circle-icon bg-primary-transparent text-center align-self-center overflow-hidden">
+                                    <i class="fe fe-users tx-16 text-primary"></i>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card sales-card">
+                        <a asp-controller="Management" asp-action="List">
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="ps-4 pt-4 pe-3 pb-4">
+                                    <div class="">
+                                        <h6 class="mb-2 tx-12">Total Management</h6>
+                                    </div>
+                                    <div class="pb-0 mt-0">
+                                        <div class="d-flex">
+                                            <h4 class="tx-20 font-weight-semibold mb-2">@superAdmin.ManagementCount</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="circle-icon bg-info-transparent text-center align-self-center overflow-hidden">
+                                    <i class="fe fe-sliders tx-16 text-info"></i>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card sales-card">
+                         <a asp-controller="Unit" asp-action="List">
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="ps-4 pt-4 pe-3 pb-4">
+                                    <div class="">
+                                        <h6 class="mb-2 tx-12">Total Building</h6>
+                                    </div>
+                                    <div class="pb-0 mt-0">
+                                        <div class="d-flex">
+                                            <h4 class="tx-20 font-weight-semibold mb-2">@superAdmin.BuildingCount</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="circle-icon bg-secondary-transparent text-center align-self-center overflow-hidden">
+                                    <i class="fe fe-server tx-16 text-secondary"></i>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card sales-card">
+                          <a asp-controller="User" asp-action="List">
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="ps-4 pt-4 pe-3 pb-4">
+                                    <div class="">
+                                        <h6 class="mb-2 tx-12">Total Users</h6>
+                                    </div>
+                                    <div class="pb-0 mt-0">
+                                        <div class="d-flex">
+                                            <h4 class="tx-22 font-weight-semibold mb-2">@superAdmin.UserCount</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="circle-icon bg-warning-transparent text-center align-self-center overflow-hidden">
+                                    <i class="fe fe-user-x tx-16 text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="card sales-card">
+                        <a asp-controller="Residence" asp-action="List">
+                        <div class="row">
+                            <div class="col-8">
+                                <div class="ps-4 pt-4 pe-3 pb-4">
+                                    <div class="">
+                                        <h6 class="mb-2 tx-12">Expire Residence</h6>
+                                    </div>
+                                    <div class="pb-0 mt-0">
+                                        <div class="d-flex">
+                                            <h4 class="tx-22 font-weight-semibold mb-2">@superAdmin.ResidencyExpiry</h4>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-4">
+                                <div class="circle-icon bg-warning-transparent text-center align-self-center overflow-hidden">
+                                    <i class="fe fe-user-x tx-16 text-warning"></i>
+                                </div>
+                            </div>
+                        </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+}

@@ -1,0 +1,26 @@
+﻿<div>
+	@if (TempData.ContainsKey("Success"))
+	{
+		<div class="alert alert-success" id="success-alert">
+			<strong>@TempData["Success"]</strong>
+		</div>
+	}
+	@if (TempData.ContainsKey("Update"))
+	{
+		<div class="alert alert-info" id="update-alert">
+			<strong>@TempData["Update"]</strong>
+		</div>
+	}
+	@if (TempData.ContainsKey("Delete"))
+	{
+		<div class="alert alert-warning" id="delete-alert">
+			<strong>@TempData["Delete"]</strong>
+		</div>
+	}
+	@if (TempData.ContainsKey("Invalid"))
+	{
+		<div class="alert alert-danger" id="invalid-alert">
+			<strong>@TempData["Invalid"]</strong>
+		</div>
+	}
+</div>

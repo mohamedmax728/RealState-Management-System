@@ -1,0 +1,293 @@
+﻿@using RMS.Utility.Models;
+@model RMS.Utility.Models.CheckpointVM
+@{
+	 
+	ViewData["Title"] = "List";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	VisiteCheckpointsList cpl = ViewBag.CheckpointLists;
+
+	CheckpointsList tl = ViewBag.Checkpoints;
+	RMS.Web.UsersList ul = ViewBag.usersList;
+	<style>
+		.gfg {
+			margin: 3%;
+			position: relative;
+		}
+
+		/*This CSS code is defining the styles for a container that holds text*/
+		.text-container {
+			position: absolute;
+			color: red;			 
+			top: 2rem;
+			background-color: rgb(41, 41, 41, 0.8);
+			padding: 0 1rem;
+		}
+	</style>
+}
+
+
+
+	<!-- breadcrumb -->
+	<div class="breadcrumb-header justify-content-between">
+		<div class="left-content">
+			<span class="main-content-title mg-b-0 mg-b-lg-1">All Checkpoint</span>
+		</div>
+		<div class="justify-content-center mt-2">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Checkpoint</a></li>
+				<li class="breadcrumb-item active" aria-current="page">List</li>
+			</ol>
+		</div>
+	</div>
+	<!-- /breadcrumb -->
+
+	<div class="row">
+		<div class="col-12 col-sm-12">
+			<div class="card">
+				<div class="card-header">
+					<h4 class="card-title">Checkpoint List</h4>
+					@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+				</div>
+
+				<div class="card-body pt-0">
+					<div class="card-body">
+					<form asp-action="CheckList" asp-controller="Checkpoint" method="get">
+							<div class="row">
+								<input value="true" type="hidden" id="byFilter" name="byFilter" />
+								<div class="col-md-2">
+									<label class="form-label">From Date <span class="mx-2 text-danger">*</span></label>
+									<div class="input-group">
+										<div class="input-group-text">
+											<i class="far fa-calendar"></i>
+										</div>
+										<input class="form-control" asp-for="FromDate" type="date" placeholder="DD/MM/YYYY">
+									</div>
+								</div>
+								<div class="col-md-2">
+									<label class="form-label">To Date <span class="mx-2 text-danger">*</span></label>
+									<div class="input-group">
+										<div class="input-group-text">
+											<i class="far fa-calendar"></i>
+										</div>
+										<input class="form-control" asp-for="ToDate" type="date" placeholder="DD/MM/YYYY">
+									</div>
+								</div>
+
+								@if (Model.CheckpointId != Guid.Empty)
+								{
+									<div class="col-md-3">
+										<label class="form-label">Check Point  </label>
+										<select asp-for="CheckpointId" id="CheckpointId" class="SlectBox form-control">
+											<option value="">All Check Point</option>
+										@*	<option value="@Model.CheckpointId" disabled>@Model.Title</option>*@
+											@foreach (var item in tl.Items)
+											{
+
+												<option value="@item.CheckpointId">@item.Title</option>
+
+											}
+
+										</select>
+									</div>
+								}
+								else
+								{
+									<div class="col-md-3">
+										<label class="form-label">Check Point  </label>
+										<select asp-for="CheckpointId" id="CheckpointId" class="SlectBox form-control">
+											<option value="">All Check Point</option>
+											@if (tl.Items != null)
+											{
+												foreach (var item in tl.Items)
+												{
+													<option value="@item.CheckpointId">@item.Title</option>
+												}
+
+											}
+
+										</select>
+									</div>
+								}
+
+
+								@if (Model.GuardUserId != Guid.Empty)
+								{
+									<div class="col-md-3">
+										<label class="form-label">Security Guard   </label>
+										<select asp-for="GuardUserId" id="GuardUserId" class="SlectBox form-control">
+											<option value="">All Security Guard</option>
+											@*<option value="@Model.GuardUserId" disabled>@Model.GuardUserId</option>*@
+											@foreach (var item in ul.Items)
+											{
+												foreach (var role in item.Role)
+												{
+													if (item.Status == StatusModel.Active && role == AccountRoleModel.SecurityGuard)
+													{
+														<option value="@item.UserId">@item.FirstName @item.LastName</option>
+													}
+												}
+											}
+
+										</select>
+									</div>
+								}
+								else
+								{
+									<div class="col-md-3">
+										<label class="form-label">Security Guard  </label>
+									<select asp-for="GuardUserId" id="GuardUserId" class="SlectBox form-control">
+											<option value="">All Security Guard</option>
+											@if (ul.Items != null)
+											{
+												foreach (var item in ul.Items)
+												{
+													if (item.Role.Count != 0)
+													{
+														foreach (var role in item.Role)
+														{
+															if (item.Status == StatusModel.Active && role == AccountRoleModel.SecurityGuard)
+															{
+																<option value="@item.UserId">@item.FirstName @item.LastName</option>
+															}
+														}
+													}
+
+												}
+
+											}
+
+										</select>
+									</div>
+								}
+
+							
+							 
+								<div class="col-md-1">
+									<button class="btn btn-primary" type="submit">
+
+										<span>Filter</span>
+
+									</button>
+								</div>
+							</div>
+
+						</form>
+					</div>
+					<div class="table-responsive  export-table">
+						<table id="file-datatable" class="table table-bordered text-nowrap key-buttons border-bottom">
+							<thead>
+								<tr>
+									<th class="border-bottom-0">Check Point</th>
+									<th class="border-bottom-0">user</th>
+									<th class="border-bottom-0">Status</th>
+									<th class="border-bottom-0">Date Time</th>
+									<th class="border-bottom-0">Proof</th>
+									 
+								</tr>
+							</thead>
+							<tbody>
+							@if (cpl != null)
+							{
+								int count = 1;
+								var samcount = "sam" + count;
+
+								@foreach (var item in cpl.Items)
+								{
+									byte[] bytes1, bytes2, bytes3, bytes4;
+									
+
+
+									var proofdatatime = DateTime.Parse(@item.CheckDate).ToString("dd/MM/yyyy h:mm tt");
+									<tr>
+										<td>@item.CheckpointId</td>
+										<td>@item.UserId</td>
+										<td><span class="badge badge-success">Visit</span></td>
+										<td>@item.CheckDate</td>
+										<td>
+											@if (@item.Status)
+											{
+												@* <a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcall('@System.Convert.ToBase64String(@bytes)','@proofdatatime')" data-bs-toggle="modal" href="">View Proof</a> *@
+												if (item.Proof.Length != 0)
+												{
+
+													bytes1 = item.Proof.ToByteArray();
+													<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcall('@System.Convert.ToBase64String(@bytes1)','@proofdatatime')" data-bs-toggle="modal" href="">View Proof One</a>
+
+												}
+												if (item.Proof2.Length != 0)
+												{
+
+													bytes2 = item.Proof2.ToByteArray();
+													<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcall('@System.Convert.ToBase64String(@bytes2)','@proofdatatime')" data-bs-toggle="modal" href="">View Proof Two</a>
+
+												}
+												if (item.Proof3.Length != 0)
+												{
+
+													bytes3 = item.Proof3.ToByteArray();
+													<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcall('@System.Convert.ToBase64String(@bytes3)','@proofdatatime')" data-bs-toggle="modal" href="">View Proof Three</a>
+
+												}
+												if (item.Proof4.Length != 0)
+												{
+
+													bytes4 = item.Proof4.ToByteArray();
+													<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcall('@System.Convert.ToBase64String(@bytes4)','@proofdatatime')" data-bs-toggle="modal" href="">View Proof Four</a>
+
+												}
+
+							
+												 
+											}
+
+										</td>
+
+									</tr>
+								}
+							}
+							
+
+
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+<!-- Basic modal -->
+<div class="modal fade" id="samcount">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content modal-content-demo">
+			<div class="modal-header">
+				<h6 class="modal-title">Proof</h6><button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<div class="modal-body">
+
+
+				<img id="proofimg" />
+				<div class="text-container">
+					<h5 id="proofdate">proofdatatime</h5>
+					<h5 id="proofdate">item.Location</h5>
+					<p>Capture by MY Home APP</p>
+				</div>
+
+			</div>
+			<div class="modal-footer">
+
+				<button class="btn ripple btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End Basic modal -->
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript">
+	function popupcall(img, date) {
+		$('#proofdate').text(date);
+		document.getElementById("proofimg").src = "data:image;base64," + img;
+	}
+
+	 
+</script>

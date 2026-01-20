@@ -1,0 +1,941 @@
+﻿@model RMS.Utility.Models.AccountsVM
+@{
+	ViewData["Title"] = "Add";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+ 
+	RMS.Web.UnitAccountsResponse rl = ViewBag.result;
+
+	double manitainunpaid = 0;
+	double manitainpaid = 0;
+	double renovationunpaid = 0;
+	double renovationpaid = 0;
+	double faclilityunpaid = 0;
+	double faclilitypaid = 0;
+	double otherunpaid = 0;
+	double otherpaid = 0;
+}
+
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">Accounts</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Acccounts</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Add</li>
+		</ol>
+	</div>
+</div>
+<!-- /breadcrumb -->
+
+<div class="row">
+	<div class="col-xxl-8 col-xl-12 col-lg-12 col-md-12 col-sm-12">
+		<div class="row">
+			 
+			<div class="col-xl-6 col-lg-12 col-md-12 col-xs-12">
+				<div class="card sales-card">
+					<div class="row">
+						<div class="col-8">
+							<div class="ps-4 pt-4 pe-3 pb-4">
+								<div class="">
+									<h6 class="mb-2 tx-12 ">Maintenance Pending</h6>
+								</div>
+								<div class="pb-0 mt-0">
+									<div class="d-flex">
+										<h4 class="tx-20 font-weight-semibold mb-2">RM @rl.MaintainPending</h4>
+									</div>
+									 
+								</div>
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="circle-icon bg-primary-transparent text-center align-self-center overflow-hidden">
+								<i class="fe fe-shopping-bag tx-16 text-primary"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-xl-6 col-lg-12 col-md-12 col-xs-12">
+				<div class="card sales-card">
+					<div class="row">
+						<div class="col-8">
+							<div class="ps-4 pt-4 pe-3 pb-4">
+								<div class="">
+									<h6 class="mb-2 tx-12 ">Other Pending</h6>
+								</div>
+								<div class="pb-0 mt-0">
+									<div class="d-flex">
+										<h4 class="tx-20 font-weight-semibold mb-2">RM @rl.PenantyPending</h4>
+									</div>
+									 
+								</div>
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="circle-icon bg-info-transparent text-center align-self-center overflow-hidden">
+								<i class="fe fe-dollar-sign tx-16 text-info"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-xl-6 col-lg-12 col-md-12 col-xs-12">
+				<div class="card sales-card">
+					<div class="row">
+						<div class="col-8">
+							<div class="ps-4 pt-4 pe-3 pb-4">
+								<div class="">
+									<h6 class="mb-2 tx-12">Renovation(Deposit)</h6>
+								</div>
+								<div class="pb-0 mt-0">
+									<div class="d-flex">
+										<h4 class="tx-20 font-weight-semibold mb-2">RM @rl.RenovationDeposite</h4>
+									</div>
+									<p class="mb-0 tx-12 text-muted">
+										Refund<i class="fa fa-caret-up mx-2 text-success"></i>
+										<span class=" text-success font-weight-semibold"> RM @rl.Renovationrefund</span>
+									</p>
+								</div>
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="circle-icon bg-secondary-transparent text-center align-self-center overflow-hidden">
+								<i class="fe fe-external-link tx-16 text-secondary"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			<div class="col-xl-6 col-lg-12 col-md-12 col-xs-12">
+				<div class="card sales-card">
+					<div class="row">
+						<div class="col-8">
+							<div class="ps-4 pt-4 pe-3 pb-4">
+								<div class="">
+									<h6 class="mb-2 tx-12">Facilities(usage)</h6>
+								</div>
+								<div class="pb-0 mt-0">
+									<div class="d-flex">
+										<h4 class="tx-22 font-weight-semibold mb-2">RM @rl.FacilitiesUsagePending</h4>
+									</div>
+									<p class="mb-0 tx-12 text-muted">
+										Deposit<i class="fa fa-caret-up mx-2 text-success"></i>
+										<span class=" text-success font-weight-semibold"> RM @rl.FacilitiesDeposite</span>
+									</p>
+									 
+								</div>
+							</div>
+						</div>
+						<div class="col-4">
+							<div class="circle-icon bg-warning-transparent text-center align-self-center overflow-hidden">
+								<i class="fe fe-credit-card tx-16 text-warning"></i>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+			 
+		</div>
+	</div>
+	<div class="col-xxl-4 col-xl-12 col-lg-12 col-md-12 col-sm-12">
+		<div class="card">
+			<div class="card-body">
+				<div class="d-flex justify-content-between">
+					<h4 class="card-title">User Details - (@rl.UnitIfo.UnitPrefix - @rl.UnitIfo.UnitFloorNumber - @rl.UnitIfo.UnitNumber)</h4>
+				</div>
+				<p class="card-description mb-1">What're people doing right now</p>
+				 
+				<div class="list d-flex align-items-center border-bottom py-3">
+					<svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" width="50" height="50" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM7.07 18.28c.43-.9 3.05-1.78 4.93-1.78s4.51.88 4.93 1.78C15.57 19.36 13.86 20 12 20s-3.57-.64-4.93-1.72zm11.29-1.45c-1.43-1.74-4.9-2.33-6.36-2.33s-4.93.59-6.36 2.33C4.62 15.49 4 13.82 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8c0 1.82-.62 3.49-1.64 4.83zM12 6c-1.94 0-3.5 1.56-3.5 3.5S10.06 13 12 13s3.5-1.56 3.5-3.5S13.94 6 12 6zm0 5c-.83 0-1.5-.67-1.5-1.5S11.17 8 12 8s1.5.67 1.5 1.5S12.83 11 12 11z"></path></svg>
+					<div class="wrapper w-100 ms-3">
+						<p class="mb-0">
+							<b>@rl.OwnerTenantIfo.Owner.FirstName @rl.OwnerTenantIfo.Owner.LastName</b>(Owner)
+						</p>
+						<div class="d-sm-flex justify-content-between align-items-center">
+							<div class="d-flex align-items-center">
+								<i class="mdi mdi-clock text-muted me-1 tx-11"></i>
+								<p class="mb-0">IC : @rl.OwnerTenantIfo.Owner.NRIC</p>
+							</div>
+							<small class="text-muted ms-auto">+60 @rl.OwnerTenantIfo.Owner.PhoneNumber</small>
+						</div>
+					</div>
+				</div>
+				@if (@rl.OwnerTenantIfo.Tenant != null)
+				{
+					<div class="list d-flex align-items-center pt-3">
+						<svg xmlns="http://www.w3.org/2000/svg" class="side-menu__icon" width="50" height="50" viewBox="0 0 24 24"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM7.07 18.28c.43-.9 3.05-1.78 4.93-1.78s4.51.88 4.93 1.78C15.57 19.36 13.86 20 12 20s-3.57-.64-4.93-1.72zm11.29-1.45c-1.43-1.74-4.9-2.33-6.36-2.33s-4.93.59-6.36 2.33C4.62 15.49 4 13.82 4 12c0-4.41 3.59-8 8-8s8 3.59 8 8c0 1.82-.62 3.49-1.64 4.83zM12 6c-1.94 0-3.5 1.56-3.5 3.5S10.06 13 12 13s3.5-1.56 3.5-3.5S13.94 6 12 6zm0 5c-.83 0-1.5-.67-1.5-1.5S11.17 8 12 8s1.5.67 1.5 1.5S12.83 11 12 11z"></path></svg>
+						<div class="wrapper w-100 ms-3">
+							<p class="mb-0">
+								<b>@rl.OwnerTenantIfo.Tenant.FirstName @rl.OwnerTenantIfo.Tenant.LastName </b>(Tenant)
+							</p>
+							<div class="d-sm-flex justify-content-between align-items-center">
+								<div class="d-flex align-items-center">
+									<i class="mdi mdi-clock text-muted me-1 tx-11"></i>
+									<p class="mb-0">IC : @rl.OwnerTenantIfo.Tenant.NRIC</p>
+								</div>
+								<small class="text-muted ms-auto">+60 @rl.OwnerTenantIfo.Tenant.PhoneNumber</small>
+							</div>
+						</div>
+					</div>
+
+				}
+			
+			</div>
+		</div>
+		 
+	</div>
+	<!-- </div> -->
+</div>
+
+ <div class="col-xl-12">
+							<!-- div -->
+							<div class="card mg-b-20" id="tabs-style3">
+								<div class="card-body">
+									<div class="main-content-label mg-b-5">
+									All Accounts
+									</div>
+									<p class="mg-b-20">It is Very Easy to Monitor and it uses in your Account System.</p>
+									@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+									<div class="text-wrap">
+										<div class="example">
+											<div class="panel panel-primary tabs-style-3">
+												<div class="tab-menu-heading">
+													<div class="tabs-menu ">
+														<!-- Tabs -->
+									<ul class="nav panel-tabs">
+									<li class=""><a href="#tab11" class="active" data-bs-toggle="tab"> Maintenance</a></li>
+									<li><a href="#tab12" data-bs-toggle="tab" class="">Renovation </a></li>
+									<li><a href="#tab13" data-bs-toggle="tab" class="">Facilities</a></li>
+									<li><a href="#tab14" data-bs-toggle="tab" class="">Other</a></li>
+									</ul>
+													</div>
+												</div>
+												<div class="panel-body tabs-menu-body">
+													<div class="tab-content">
+														<div class="tab-pane active" id="tab11">
+									<div class="row">
+
+										<div class="col-lg-12 col-md-12">
+											<div class="card">
+												 
+												<div class="card-body">
+												
+
+													<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+														<div class="row col-md-12" style="margin-bottom:-20px;">
+															<div class="card-header">
+																<h3 class="card-title">Maintenance Information</h3>
+															</div>
+														</div>
+
+														<input asp-for="AccountsId" type="hidden" id="AccountsId" name="AccountsId" />
+														<input asp-for="UnitId" type="hidden" id="UnitId" name="UnitId" value="@rl.UnitIfo.UnitId" />
+														<input asp-for="PaymentStatus" type="hidden" id="PaymentStatus" name="PaymentStatus" value="@PaymentStatusModel.NotPaid" />
+														<input asp-for="PaymentFor" type="hidden" id="PaymentFor" name="PaymentFor" value="@BillModel.Maintenance" />
+														<div class="col-md-4">
+															<label class="form-label">Fees Title <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="FeeTitle" id="FeeTitle" class="form-control" placeholder="Enter Fees Title Ex:(Maintenance,Renovation,etc...)" required>
+														</div>
+
+														<div class="col-md-2">
+															<label class="form-label">Amount <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="Fees" id="Fees" class="form-control" placeholder="Enter Fees" required>
+														</div>
+														<div class="col-md-3">
+															<label class="form-label">Repeat <span class="mx-2 text-danger">*</span></label>
+															<select asp-for="Repeat" class="SlectBox form-control" required>
+																<option value="0">Select Repeat</option>
+																<option value="Monthly">Monthly</option>
+																<option value="Yearly">Yearly</option>
+															</select>
+														</div>
+														<div class="col-md-3">
+															<label class="form-label">Date <span class="mx-2 text-danger">*</span></label>
+															<select asp-for="SendDate" class="SlectBox form-control" required>
+																<option value="0">Select Date</option>
+																<option value="1">1</option>
+																<option value="2">2</option>
+																<option value="3">3</option>
+																<option value="4">4</option>
+																<option value="5">5</option>
+																<option value="6">6</option>
+																<option value="7">7</option>
+																<option value="8">8</option>      
+																<option value="9">9</option>
+																<option value="10">10</option>
+																<option value="11">11</option>
+																<option value="12">12</option>
+																<option value="13">13</option>
+																<option value="14">14</option>
+																<option value="15">15</option>
+																<option value="16">16</option>
+																<option value="17">17</option>
+																<option value="18">18</option>
+																<option value="19">19</option>
+																<option value="20">20</option>
+																<option value="21">21</option>
+																<option value="22">22</option>
+																<option value="23">23</option>
+																<option value="24">24</option>
+																<option value="25">25</option>
+																<option value="26">26</option>
+																<option value="27">27</option>
+																<option value="28">28</option>
+																<option value="29">29</option>
+																<option value="30">30</option>
+															</select>
+														</div> 
+ 
+														<div class="col-md-8">
+															<label class="form-label">Description <span class="mx-2 text-danger">*</span></label>
+															<textarea type="text" asp-for="Description" id="Description" class="form-control" placeholder="Enter Description" required></textarea>
+														</div>
+
+														<div class="col-12">
+															<button class="btn btn-primary" type="submit">
+																@if (Model.AccountsId == Guid.Empty)
+																{
+																	<span>Submit</span>
+																}
+																else
+																{
+																	<span>Update</span>
+																}
+															</button>
+														</div>
+													</form>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body pt-0">
+										<div class="table-responsive  export-table">
+											<table id="file-datatable" class="table table-bordered text-nowrap key-buttons border-bottom">
+												<thead>
+													<tr>
+														 
+														<th class="border-bottom-0">Title</th>
+														<th class="border-bottom-0">Date</th>
+														<th class="border-bottom-0">Repeat</th>
+														<th class="border-bottom-0">Date of Repeat</th>
+														<th class="border-bottom-0">Maintenance</th>
+														<th class="border-bottom-0">Paid</th>
+														<th class="border-bottom-0">Status</th>
+														<th class="border-bottom-0">Proof</th>
+														<th class="border-bottom-0">Action</th>
+													</tr>
+												</thead>
+												<tbody>
+													@if (rl.MaintainItems != null)
+													{
+														foreach (var item in rl.MaintainItems)
+														{
+															manitainunpaid += item.Fees;
+															byte[] bytes = item.PaymentProof.ToByteArray();
+															<tr>
+																<td><b>@item.FeeTitle</b></td>
+																<td>@item.DateCreated </td>
+																<td>@item.Repeat </td>
+																<td>@item.SendDate </td>
+																<td>@item.Fees </td>
+																@if (@item.IsClose)
+																{
+																	manitainpaid += item.Fees;
+																	<td>@item.Fees </td>
+																}
+																else
+																{
+																	manitainpaid += 0;
+																<td>0</td>
+																}
+																<td>@item.PaymentStatus </td>
+																<td>
+																	@if (bytes.Length != 0)
+																	{
+																		
+																		<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcallProof('@System.Convert.ToBase64String(@bytes)')" data-bs-toggle="modal" href="">View Proof</a>
+																	}
+																</td>
+																<td>
+																	<a class="btn btn-success btn-sm br-5 me-2" data-bs-target="#Vertically" data-bs-toggle="modal" onclick="popupcall('@item.AccountsId')" href="">
+																		<i>
+																			<svg class="table-edit" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg>
+																		</i>
+																	</a>
+																</td>
+															</tr>
+														}
+													}
+													
+													<tr>
+														<td><b>Total Amount</b></td>
+														<td> </td>
+														<td> </td>
+														<td> </td>
+
+
+
+														<td><b>@manitainunpaid </b> </td>
+														<td><b>@manitainpaid</b></td>
+														<td> </td>
+														<td> </td>
+														<td>
+														</td>
+													</tr>
+
+												</tbody>
+											</table>
+										</div>
+									</div>
+															 	</div>
+														<div class="tab-pane" id="tab12">
+									<div class="row">
+
+										<div class="col-lg-12 col-md-12">
+											<div class="card">
+
+												<div class="card-body">
+
+
+													<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+														<div class="row col-md-12" style="margin-bottom:-20px;">
+															<div class="card-header">
+																<h3 class="card-title">Renovation Information</h3>
+															</div>
+														</div>
+
+														<input asp-for="AccountsId" type="hidden" id="AccountsId" name="AccountsId" />
+														<input asp-for="UnitId" type="hidden" id="UnitId" name="UnitId" value="@rl.UnitIfo.UnitId" />
+														<input asp-for="PaymentStatus" type="hidden" id="PaymentStatus" name="PaymentStatus" value="@PaymentStatusModel.Deposit" />
+												 
+														<div class="col-md-4">
+															<label class="form-label">Fees Title <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="FeeTitle" id="FeeTitle" class="form-control" placeholder="Enter Fees Title Ex:(Maintenance,Renovation,etc...)" required>
+														</div>
+
+														<div class="col-md-2">
+															<label class="form-label">Amount <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="Fees" id="Fees" class="form-control" placeholder="Enter Fees" required>
+														</div>
+														 
+														<div class="col-md-3">
+															<label class="form-label">Payment Type <span class="mx-2 text-danger">*</span></label>
+															<select asp-for="PaymentFor" id="PaymentFor" class="SlectBox form-control" required> 
+																<option value="">Select Payment Type</option>
+																<option value="@BillModel.Renovation">@BillModel.Renovation</option>
+																<option value="@BillModel.MoveIn">MoveIn</option>
+																<option value="@BillModel.MoveOut">MoveOut</option> 
+															</select>
+														</div>
+														<div class="col-md-3">
+															<label class="form-label">Payment Proof <span class="mx-2 text-danger">*</span></label>
+															<input type="file" asp-for="PaymentProof" id="PaymentProof" class="form-control" accept="image/*" required>
+														</div>														 
+ 
+														<div class="col-md-6">
+															<label class="form-label">Description <span class="mx-2 text-danger">*</span></label>
+															<textarea type="text" asp-for="Description" id="Description" class="form-control" placeholder="Enter Description" required></textarea>
+														</div>
+
+														<div class="col-12">
+															<button class="btn btn-primary" type="submit">
+																@if (Model.AccountsId == Guid.Empty)
+																{
+																	<span>Submit</span>
+																}
+																else
+																{
+																	<span>Update</span>
+																}
+															</button>
+														</div>
+													</form>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body pt-0">
+										<div class="table-responsive  export-table">
+											<table id="file-datatable1" class="table table-bordered text-nowrap key-buttons border-bottom">
+												<thead>
+													<tr>
+
+														<th class="border-bottom-0">Title</th>
+														<th class="border-bottom-0">Service</th>
+														<th class="border-bottom-0">Date</th>
+														<th class="border-bottom-0">Deposite</th>
+														<th class="border-bottom-0">Refund</th>
+														<th class="border-bottom-0">Proof</th>
+														<th class="border-bottom-0">Status</th>
+														<th class="border-bottom-0">Action</th>
+													</tr>
+												</thead>
+												<tbody>
+													@if (rl.RenovationItems != null)
+													{
+														foreach (var item in rl.RenovationItems)
+														{
+															byte[] bytes = item.PaymentProof.ToByteArray();
+															renovationunpaid += item.Fees;
+															<tr>
+																<td><b>@item.FeeTitle</b></td>
+																<td><b>@item.PaymentFor</b></td>
+																<td>@item.DateCreated </td>																 
+																<td>@item.Fees </td>
+																@if (@item.IsClose)
+																{
+																	renovationpaid += item.Fees;
+																	<td>@item.Fees </td>
+																}
+																else
+																{
+																	renovationpaid += 0;
+																	<td>0</td>
+																}
+																<td>
+																	@if (bytes.Length != 0)
+																	{
+																	 
+																	<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcallProof('@System.Convert.ToBase64String(@bytes)')" data-bs-toggle="modal" href="">View Proof</a>
+																	}
+																</td>
+																<td>@item.PaymentStatus </td>
+																<td>
+																	<a class="btn btn-success btn-sm br-5 me-2" data-bs-target="#Vertically" data-bs-toggle="modal" onclick="popupcall('@item.AccountsId')" href="">
+																		 
+																		<i>
+																			<svg class="table-edit" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg>
+																		</i>
+																	</a>
+																</td>
+															</tr>
+
+														}
+														
+
+													}
+													
+													<tr>
+														<td><b>Total Amount</b></td>
+														<td> </td>
+
+
+
+														<td> </td>
+														<td><b>@renovationunpaid </b> </td>
+														<td><b>@renovationpaid</b></td>
+														<td>
+														</td>
+													</tr>
+
+												</tbody>
+											</table>
+										</div>
+									</div>
+									</div>
+									<div class="tab-pane" id="tab13">
+									<div class="row">
+
+										<div class="col-lg-12 col-md-12">
+											<div class="card">
+
+												<div class="card-body">
+
+
+													<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+														<div class="row col-md-12" style="margin-bottom:-20px;">
+															<div class="card-header">
+																<h3 class="card-title">Facilities Information</h3>
+															</div>
+														</div>
+
+														<input asp-for="AccountsId" type="hidden" id="AccountsId" name="AccountsId" />
+														<input asp-for="UnitId" type="hidden" id="UnitId" name="UnitId" value="@rl.UnitIfo.UnitId" />
+														<input asp-for="PaymentStatus" type="hidden" id="PaymentStatus" name="PaymentStatus" value="@PaymentStatusModel.NotPaid" />
+														<div class="col-md-4">
+															<label class="form-label">Fees Title <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="FeeTitle" id="FeeTitle" class="form-control" placeholder="Enter Fees Title Ex:(Maintenance,Renovation,etc...)" required>
+														</div>
+
+														<div class="col-md-2">
+															<label class="form-label">Amount <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="Fees" id="Fees" class="form-control" placeholder="Enter Fees" required>
+														</div>
+														 
+														 
+
+														@if (Model.AccountsId != Guid.Empty)
+														{
+														<div class="col-md-3">
+														<label class="form-label">Payment Type <span class="mx-2 text-danger">*</span></label>
+																<select asp-for="PaymentFor" id="PaymentForDepositFees" onchange="FunPaymentForDepositFees(this)" class="SlectBox form-control" required>
+
+														 
+														<option value="@BillModel.FacilityDepositFees">Facility Deposit Fees</option>
+														<option value="@BillModel.FacilityUsageFees">Facility Usage Fees</option>
+													 
+
+														</select>
+														</div>
+														}
+														else
+														{
+														<div class="col-md-3">
+														<label class="form-label">Payment Type  <span class="mx-2 text-danger">*</span></label>
+																<select asp-for="PaymentFor" id="PaymentForDepositFees" onchange="FunPaymentForDepositFees(this)" class="SlectBox form-control" required>
+														<option value="" selected disabled>Select Payment Type</option>
+													 
+														<option value="@BillModel.FacilityDepositFees">Facility Deposit Fees</option>
+														<option value="@BillModel.FacilityUsageFees">Facility Usage Fees</option>
+													 
+														</select>
+														</div>
+														}
+														 
+														<div class="col-md-3" id="targetid" style="display:none">
+															<label class="form-label">Payment Proof <span class="mx-2 text-danger">*</span></label>
+															<input type="file" asp-for="PaymentProof" id="PaymentProof" class="form-control" accept="image/*">
+														</div>
+														@*@if (Model.AccountsId != Guid.Empty)
+														{
+														<div class="col-md-3">
+														<label class="form-label">Payment Status <span class="mx-2 text-danger">*</span></label>
+														<select asp-for="PaymentStatus" id="PaymentStatus" class="SlectBox form-control" required> 
+														<option value="@PaymentStatusModel.NotPaid">Pending</option>
+														<option value="@PaymentStatusModel.Refunded">@PaymentStatusModel.Deposit</option>
+														</select>
+														</div>
+														}
+														else
+														{
+														<div class="col-md-3">
+														<label class="form-label">Payment Status <span class="mx-2 text-danger">*</span></label>
+														<select asp-for="PaymentStatus" id="PaymentStatus" class="SlectBox form-control" required>
+														<option value="" selected disabled>Select Payment Status</option>
+																	<option value="@PaymentStatusModel.NotPaid">Pending</option>
+																	<option value="@PaymentStatusModel.Refunded">@PaymentStatusModel.Deposit</option>
+														</select>
+														</div>
+														}*@
+														<div class="col-md-8">
+															<label class="form-label">Description <span class="mx-2 text-danger">*</span></label>
+															<textarea id="Description" class="form-control" asp-for="Description" minlength="10" maxlength="200" required></textarea>
+														</div>
+														
+
+														<div class="col-12">
+															<button class="btn btn-primary" type="submit">
+																@if (Model.AccountsId == Guid.Empty)
+																{
+																	<span>Submit</span>
+																}
+																else
+																{
+																	<span>Update</span>
+																}
+															</button>
+														</div>
+													</form>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body pt-0">
+										<div class="table-responsive  export-table">
+											<table id="file-datatable" class="table table-bordered text-nowrap key-buttons border-bottom">
+												<thead>
+													<tr>
+
+														<th class="border-bottom-0">Title</th>
+														<th class="border-bottom-0">Date</th>
+														<th class="border-bottom-0">Facilities</th>
+														<th class="border-bottom-0">Amount</th>
+														<th class="border-bottom-0">Paid</th>
+														<th class="border-bottom-0">Proof</th>
+														<th class="border-bottom-0">Status</th>
+														<th class="border-bottom-0">Action</th>
+													</tr>
+												</thead>
+												<tbody>
+													@if (rl.FacilitiesItems != null)
+													{
+														foreach (var item in rl.FacilitiesItems)
+														{
+															byte[] bytes = item.PaymentProof.ToByteArray();
+															faclilityunpaid += item.Fees;
+															<tr>
+																<td><b>@item.FeeTitle</b></td>
+																<td>@item.DateCreated </td>
+																 
+																<td>@item.PaymentFor </td>
+																<td>@item.Fees </td>
+																@if (@item.IsClose)
+																{
+																	faclilitypaid += item.Fees;
+																	<td>@item.Fees </td>
+																}
+																else
+																{
+																	faclilitypaid += 0;
+																	<td>0</td>
+																}
+																<td>
+																	@if (bytes.Length != 0)
+																	{
+																	 
+																		<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcallProof('@System.Convert.ToBase64String(@bytes)')" data-bs-toggle="modal" href="">View Proof</a>
+																	}
+																</td>
+																<td>@item.PaymentStatus </td>
+																<td>
+																	<a class="btn btn-success btn-sm br-5 me-2" data-bs-target="#Vertically" data-bs-toggle="modal" onclick="popupcall('@item.AccountsId')" href="">
+																		<i>
+																			<svg class="table-edit" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg>
+																		</i>
+																	</a>
+																</td>
+															</tr>
+														}
+													}
+													 
+													<tr>
+														<td><b>Total Amount</b></td>
+														<td> </td> 
+														<td> </td>
+														<td><b>@faclilityunpaid </b> </td>
+														<td><b>@faclilitypaid</b></td>
+														<td> </td>
+														<td>
+														</td>
+													</tr>
+
+												</tbody>
+											</table>
+										</div>
+									</div>
+															 	</div>
+														<div class="tab-pane " id="tab14">
+									<div class="row">
+
+										<div class="col-lg-12 col-md-12">
+											<div class="card">
+
+												<div class="card-body">
+
+
+													<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+														<div class="row col-md-12" style="margin-bottom:-20px;">
+															<div class="card-header">
+																<h3 class="card-title">Other Payments Information</h3>
+															</div>
+														</div>
+
+														<input asp-for="AccountsId" type="hidden" id="AccountsId" name="AccountsId" />
+														<input asp-for="UnitId" type="hidden" id="UnitId" name="UnitId" value="@rl.UnitIfo.UnitId" />
+														<input asp-for="PaymentStatus" type="hidden" id="PaymentStatus" name="PaymentStatus" value="@PaymentStatusModel.NotPaid" />
+														<input asp-for="PaymentFor" type="hidden" id="PaymentFor" name="PaymentFor" value="@BillModel.Panality" />
+
+														<div class="col-md-4">
+															<label class="form-label">Fees Title <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="FeeTitle" id="FeeTitle" class="form-control" placeholder="Enter Fees Title Ex:(Maintenance,Renovation,etc...)" required>
+														</div>
+
+														<div class="col-md-2">
+															<label class="form-label">Amount <span class="mx-2 text-danger">*</span></label>
+															<input type="text" asp-for="Fees" id="Fees" class="form-control" placeholder="Enter Fees" required>
+														</div> 
+														 
+														<div class="col-md-6">
+															<label class="form-label">Description</label>
+															<textarea id="Description" class="form-control" asp-for="Description" minlength="10" maxlength="200" required></textarea>
+														</div>
+
+														<div class="col-12">
+															<button class="btn btn-primary" type="submit">
+																@if (Model.AccountsId == Guid.Empty)
+																{
+																	<span>Submit</span>
+																}
+																else
+																{
+																	<span>Update</span>
+																}
+															</button>
+														</div>
+													</form>
+												</div>
+											</div>
+										</div>
+									</div>
+									<div class="card-body pt-0">
+										<div class="table-responsive  export-table">
+											<table id="file-datatable" class="table table-bordered text-nowrap key-buttons border-bottom">
+												<thead>
+													<tr>
+
+														<th class="border-bottom-0">Title</th>
+														<th class="border-bottom-0">Date</th>
+													 
+														<th class="border-bottom-0">Amount</th>
+														<th class="border-bottom-0">Paid</th>
+														<th class="border-bottom-0">Status</th>
+														<th class="border-bottom-0">Proof</th>
+														<th class="border-bottom-0">Action</th>
+													</tr>
+												</thead>
+												<tbody>
+													 
+													@if (rl.PenantyItems != null)
+													{
+														foreach (var item in rl.PenantyItems)
+														{
+															otherunpaid += item.Fees;
+															byte[] bytes = item.PaymentProof.ToByteArray();
+															<tr>
+																<td><b>@item.FeeTitle</b></td>
+																<td>@item.DateCreated </td> 
+																<td>@item.Fees </td>
+																@if (@item.IsClose)
+																{
+																	otherpaid += item.Fees;
+																	<td>@item.Fees </td>
+																}
+																else
+																{
+																	otherpaid += 0;
+																	<td>0</td>
+																}
+																<td>@item.PaymentStatus </td>
+																<td>
+																	@if (bytes.Length != 0)
+																	{
+																	
+																		<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcallProof('@System.Convert.ToBase64String(@bytes)')" data-bs-toggle="modal" href="">View Proof</a>
+																	}
+																</td>
+																<td>
+																	<a class="btn btn-success btn-sm br-5 me-2" data-bs-target="#Vertically" data-bs-toggle="modal" onclick="popupcall('@item.AccountsId')" href="">
+																		<i>
+																			<svg class="table-edit" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg>
+																		</i>
+																	</a>
+																</td>
+															</tr>
+														}
+													}
+
+													<tr>
+														<td><b>Total Amount</b></td>
+														<td> </td>
+
+
+
+														<td><b>@otherunpaid </b> </td>
+														<td><b>@otherpaid</b></td>
+														<td> </td>
+														<td>
+														</td>
+													</tr>
+
+												</tbody>
+											</table>
+										</div>
+									</div>
+															 	</div>
+													</div>
+												</div>
+											</div>
+										</div>
+									</div>
+								</div>
+							</div>
+</div>
+ 
+<!-- Vertically centered modal -->
+<div class="modal fade" id="Vertically">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content modal-content-demo">
+			<div class="modal-header">
+				<h6 class="modal-title">Confirmation</h6><button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span></button>
+			</div>
+				<form asp-action="Updatestatus" asp-asp-controller="Account" method="post">
+			<div class="modal-body">
+				 <div class="col-md-12">
+				<label class="form-label">Payment By  <span class="mx-2 text-danger">*</span></label>
+				<select asp-for="PaymentBy" id="PaymentBy" class="SlectBox form-control" required>
+				<option value="" selected disabled>Select Payment by</option>
+				<option value="@PaymentByModel.CounterCash"> Cash</option> 
+				<option value="@PaymentByModel.CounterCard">  Card</option>
+				<option value="@PaymentByModel.CounterCheque">  Cheque</option>
+				</select>
+				</div>
+			</div>
+			<div class="modal-footer">
+					<input asp-for="AccountsId" type="hidden" id="AccountsIds" name="AccountsId" />
+					<input asp-for="UnitId" type="hidden" id="UnitId" name="UnitId" value="@rl.UnitIfo.UnitId" />
+				<button class="btn ripple btn-primary" type="submit">Update Status</button>
+				<button class="btn ripple btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+			</div>
+				</form>
+		</div>
+	</div>
+</div>
+<!--End Vertically centered modal -->
+<div class="modal fade" id="samcount">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content modal-content-demo">
+			<div class="modal-header">
+				<h6 class="modal-title">Proof</h6><button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<div class="modal-body">
+
+
+				<img id="proofimg" />
+				<div class="text-container">
+				 
+					<p>Capture by MY Home APP</p>
+				</div>
+
+			</div>
+			<div class="modal-footer">
+
+				<button class="btn ripple btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript">
+	function popupcall(data) {
+	 
+		document.getElementById("AccountsIds").value = data;
+		 
+	}
+	function popupcallProof(img) {	 
+		document.getElementById("proofimg").src = "data:image;base64," + img;
+	}
+	function FunPaymentForDepositFees(selectObject) {
+		var value = selectObject.value;
+		console.log(value);
+		if (value == "FacilityDepositFees")
+		{
+			document.getElementById('targetid').style.display = 'block';
+			document.getElementById("targetid").required = true;
+		}
+		else
+		{
+			document.getElementById('targetid').style.display = 'none';
+			document.getElementById("targetid").required = false;
+		}
+	}
+ 
+</script>

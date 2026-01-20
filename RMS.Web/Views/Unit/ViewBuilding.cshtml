@@ -1,0 +1,97 @@
+﻿
+@{
+	ViewData["Title"] = "Add";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	ResidenceRequest rr = ViewBag.residenceInfo;
+}
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">All Active Buildings</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Units</a></li>
+			<li class="breadcrumb-item active" aria-current="page">List</li>
+		</ol>
+	</div>
+</div>
+
+
+@if (rr.Error == null)
+{
+	@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+
+	<div class="row row-sm">
+		
+			@if (rr.Status == StatusModel.Active)
+			{
+				foreach (var building in rr.ResBuilding)
+				{
+					if (building.Status == StatusModel.Active && building.IsUnitCreated == true)
+					{
+						<div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
+							<div class="card">
+								<div class="card-body">
+									<h5 class="card-title mb-3">@rr.ResidenceName</h5>
+									<h6><strong>Building Name : </strong> @building.BuildingName</h6>
+									<h6><strong>Building Prefix : </strong> @building.BuildingPrefix</h6>
+									<h6><strong>Total No Of Floors : </strong> @building.TotalFloor</h6>
+									<h6><strong>Unit Per Floor : </strong> @building.UnitPerFloor</h6>
+
+									<a asp-controller="Unit" asp-action="ViewUnit" asp-route-bId="@building.BuildingId" class="btn ripple btn-primary">View All Units</a>
+								    <a onclick="confirmDelete('@building.BuildingId','@rr.ResidenceId')" class="btn ripple btn-danger">Delete All Units</a>
+		
+							</div>
+							</div>
+						</div>
+					}
+				}
+			}
+			else
+			{
+			<div class="main-error-wrapper wrapper-1 page page-h">
+				<h1 class="">No Active Residence<span class="tx-20">Found</span></h1>
+			</div>
+			}
+		
+	</div>
+}
+else
+{
+	<div class="main-error-wrapper wrapper-1 page page-h">
+			<h1 class="">@rr.Error.Message<span class="tx-20">@rr.Error.Code</span></h1>
+		</div>
+}
+
+<div class="modal fade" id="deleteModel" aria-hidden="true" style="display: none;">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content tx-size-sm">
+			<div class="modal-body tx-center pd-y-20 pd-x-20">
+				<i class="icon icon ion-ios-close-circle-outline tx-100 tx-danger lh-1 mg-t-20 d-inline-block"></i>
+				<h4 class="tx-danger mg-b-20">Attention!!!</h4>
+				<p class="mg-b-20 mg-x-20">If you click the continue button all the units will be deleted. Users can't log in to your residence again.</p>
+				
+				<form asp-action="DeleteAllUnit" enctype="multipart/form-data">
+					<input type="hidden" id="bId" name="bId" />
+					<input type="hidden" id="rId" name="rId"/>
+					<button class="btn ripple btn-danger" type="submit">Continue</button>
+					<button class="btn ripple btn-primary" data-bs-dismiss="modal" type="button">Close</button>
+				</form>
+				
+			</div>
+		</div>
+	</div>
+</div>
+
+@section Scripts{
+				<script>
+					function confirmDelete(bId, rId){
+						document.getElementById("bId").value = bId;
+						document.getElementById("rId").value = rId;
+						$('#deleteModel').modal('show');
+					}
+				</script>
+			}

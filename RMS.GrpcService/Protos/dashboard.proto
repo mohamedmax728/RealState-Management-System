@@ -1,0 +1,38 @@
+syntax = "proto3";
+import "Protos/utility.proto";
+option csharp_namespace = "RMS.GrpcService";
+
+package dashboard;
+
+service RpcDashboard {
+	rpc SuperAdminProvider (utility.Empty) returns (SuperAdminResponse);
+	rpc ManagementAdminProvider (DResidenceLookupModel) returns (ManagementAdminResponse);
+}
+
+message DResidenceLookupModel {
+	string ResidenceId = 1;
+}
+
+message SuperAdminResponse {
+	string ResidencyCount = 1;
+	string ManagementCount = 2;
+	string BuildingCount = 3;	
+	string UserCount = 4;
+	string ResidencyExpiry = 5;
+	utility.ErrorModel Error = 6;
+	
+}
+
+message ManagementAdminResponse {
+	string BuildingCount = 1;
+	string UserCount = 2;
+	string PendingComplaint = 3;	
+	string PendingBill = 4;
+	string ServiceProviderCount = 5;
+	utility.ErrorModel Error = 6;
+	string FacilityCount = 7;
+	string PaymentCount = 8;
+	string UserUnitCount = 9;	
+	string TaskPendingCount = 10;
+	string TaskProcessCount = 11;
+}

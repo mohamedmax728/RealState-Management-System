@@ -1,0 +1,328 @@
+﻿@model RMS.Utility.Models.UnitVM
+@{
+	ViewData["Title"] = "Edit";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	RMS.Web.UsersList ul = ViewBag.userLists;
+	RMS.Web.ResidencesParkingList pl = ViewBag.userParkingLists;
+}
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">Edit Unit</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15">
+				@*&#x25c0;*@
+				<input class="btn btn-info  btn-rounded" action="action" onclick="window.history.go(-1); return false;" type="submit" value="&#60;&#60; Go Back" style="margin-top: -8px;" />
+			</li>
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Unit</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Edit</li>
+		</ol>
+	</div>
+</div>
+<!-- /breadcrumb -->
+<div class="col-lg-12 col-md-12">
+	<div class="card">
+		@*<div class="card-header">
+		<h3 class="card-title">Create New User</h3>
+		</div>*@
+		<div class="card-body">
+			@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+
+			<form class="row g-3" asp-action="Edit" enctype="multipart/form-data">
+
+				<div class="row col-md-12" style="margin-bottom:-20px;">
+					<div class="card-header">
+						<h3 class="card-title">Unit Information</h3>					
+					</div>
+				</div>
+
+				<input asp-for="UnitId" type="hidden" id="UnitId" name="UnitId" />
+				<input asp-for="FromRequest" type="hidden" id="FromRequest" name="FromRequest" value="@ViewBag.fromRequest" />
+
+				<input asp-for="BuildingId" type="hidden" id="BuildingId" name="BuildingId" value="@ViewBag.BId" />
+				<div class="col-md-3">
+					<label class="form-label">Unit Prefix <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="UnitPrefix" id="UnitPrefix" class="form-control" placeholder="Enter Facility Name" readonly required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Floor Number <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="UnitFloorNumber" id="UnitFloorNumber" class="form-control" placeholder="Enter Facility Name"  required>
+					@* <input type="text" asp-for="UnitFloorNumber" id="UnitFloorNumber" class="form-control" placeholder="Enter Facility Name" onpaste="return false;" ondrop="return false;" autocomplete="off" minlength="1" maxlength="2" size="2" required> *@
+					<span id="uferrmsg" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Number <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="UnitNumber" id="UnitNumber" class="form-control" placeholder="Enter Facility Name"  required>
+					<span id="unerrmsg" class="text-danger"></span>
+				</div>
+
+		 
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Status <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="UnitStatus" id="UnitStatus" class="SlectBox form-control" required>
+						<option value="@UnitStatusModel.Sold">@UnitStatusModel.Sold</option>
+						<option value="@UnitStatusModel.UnSold">@UnitStatusModel.UnSold</option>
+						<option value="@UnitStatusModel.Defective">@UnitStatusModel.Defective</option>
+						<option value="@UnitStatusModel.Rejected">@UnitStatusModel.Rejected</option>
+						<option value="@UnitStatusModel.LoanRejected">@UnitStatusModel.LoanRejected</option>
+						<option value="@UnitStatusModel.Requested">@UnitStatusModel.Requested</option>
+					</select>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Role <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="UnitRole" id="UnitRole" class="SlectBox form-control" required>
+						<option value="@UnitRoleModel.Urnull">Select Unit Role</option>
+						<option value="@UnitRoleModel.Owner">@UnitRoleModel.Owner</option>
+						<option value="@UnitRoleModel.Tenant">@UnitRoleModel.Tenant</option>
+					</select>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Furnish Type <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="UnitFurnishType" id="UnitFurnishType" class="SlectBox form-control" required>
+						<option value="@UnitFurnishTypeModel.Uftnull">Select Furnish Type</option>
+						<option value="@UnitFurnishTypeModel.Furnished">@UnitFurnishTypeModel.Furnished</option>
+						<option value="@UnitFurnishTypeModel.SemiFurnished">@UnitFurnishTypeModel.SemiFurnished</option>
+						<option value="@UnitFurnishTypeModel.NonFurnished">@UnitFurnishTypeModel.NonFurnished</option>
+					</select>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Type <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="UnitType" id="UnitType" class="SlectBox form-control" onchange="unitType()" required>
+						<option value="@UnitTypeModel.Utnull">Select Unit Type</option>
+						<option value="@UnitTypeModel.FreeHold">@UnitTypeModel.FreeHold</option>
+						<option value="@UnitTypeModel.LeaseHold">@UnitTypeModel.LeaseHold</option>
+					</select>
+				</div>
+				@{
+					var style = "";
+					if(Model.UnitType == RMS.Utility.Models.UnitType.LeaseHold){
+						style = "display:block";
+					} else{
+						style = "display:none";
+					}
+				}
+			 
+				<div class="col-md-3">
+					<label class="form-label">Unit Price <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="UnitPrice" id="UnitPrice" class="form-control" placeholder="Enter Unit Price" required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Number Of BedRoom <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="NumberOfBedRoom" id="NumberOfBedRoom" class="form-control" placeholder="Enter Number Of BedRoom" onpaste="return false;" ondrop="return false;" autocomplete="off" minlength="1" maxlength="2" size="2" required>
+					<span id="beerrmsg" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Number Of Bathroom<span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="NumberOfBathroom" id="NumberOfBathroom" class="form-control" placeholder="Enter Number Of Bathroom" onpaste="return false;" ondrop="return false;" autocomplete="off" minlength="1" maxlength="2" size="2" required>
+					<span id="baerrmsg" class="text-danger"></span>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Sold Date<span class="mx-2 text-danger">*</span></label>
+					<div class="input-group">
+						<div class="input-group-text">
+							<i class="far fa-calendar"></i>
+						</div>
+						<input class="form-control" asp-for="UnitSoldDate" id="datetimepickerk" type="text" placeholder="Select Date Of Birth">
+					</div>
+				</div>
+				<div class="col-md-3">
+					<label class="form-label">Parking<span class="mx-2 text-danger">*</span></label>
+					<div class="input-group">
+						<div class="input-group-text">
+						 
+						</div>
+						@if (Model.Description != null)
+						{
+							<select asp-for="Description" id="Description" class="form-control js-example-basic-single" data-size="5" data-dropup-auto="false" data-live-search="true" required>
+
+							 
+								@foreach (var item in pl.Items)
+								{
+									<option value="@item.ParkingId">@item.ParkingName</option>
+								}
+							</select>
+						}
+						else
+						{
+							<select asp-for="Description" id="Description" class="form-control js-example-basic-single" data-size="5" data-dropup-auto="false" data-live-search="true" required>
+
+								<option selected disabled>Select Parking</option>
+								@foreach (var item in pl.Items)
+								{
+									<option value="@item.ParkingId">@item.ParkingName</option>
+								}
+							</select>
+						}
+						
+					</div>
+				</div>
+
+				@*<div class="col-md-6">
+					<label class="form-label">Description</label>
+					<textarea id="Description" class="form-control" asp-for="Description" minlength="10" maxlength="200" required></textarea>
+				</div>*@
+
+				<div class="row col-md-12" style="margin-bottom:-20px; margin-top:10px;">
+					<div class="card-header">
+						<h3 class="card-title">Link Property</h3>
+					</div>
+				</div>
+
+				<div class="col-md-4">
+					<label class="form-label">User <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="UserId" id="UserId" class="form-control js-example-basic-single" data-size="5" data-dropup-auto="false" data-live-search="true" required>
+						<option value="" >Select User</option>
+						@foreach (var item in ul.Items)
+						{
+							if (Model.UserId.ToString() != "00000000-0000-0000-0000-000000000000")
+							{
+								if (item.UserId == Model.UserId.ToString())
+								{
+									<option value="@item.UserId" selected>@item.FirstName @item.LastName | @item.Email</option>
+								}
+							}
+							
+							if (item.Status == StatusModel.Active)
+							{
+								<option value="@item.UserId">@item.FirstName @item.LastName | @item.Email</option>
+							}
+						}
+					</select>
+				</div>
+
+
+				@*Dropdown Select Search 
+					<select class="selectpicker" data-live-search="true" data-container="body">
+					<option value="" selected disabled>Select</option>
+					<option data-tokens="ketchup mustard">Hot Dog, Fries and a Soda</option>
+					<option data-tokens="mustard">Burger, Shake and a Smile</option>
+					<option data-tokens="frosting">Sugar, Spice and all things nice</option>
+				</select>
+
+				<div class="container mt-5">
+					<select class="selectpicker" multiple aria-label="Default select example" data-live-search="true">
+						<option value="1">One</option>
+						<option value="2">Two</option>
+						<option value="3">Three</option>
+						<option value="4">Four</option>
+					</select>
+				</div>
+
+				<label for="exampleDataList" class="form-label">Datalist example</label>
+				<input class="form-control" list="datalistOptions" id="exampleDataList" placeholder="Type to search...">
+				<datalist id="datalistOptions">
+					<option value="San Francisco"></option>
+					<option value="New York"></option>
+					<option value="Seattle"></option>
+					<option value="Los Angeles"></option>
+					<option value="Chicago"></option>
+					<option value="Chicago"></option>
+					<option value="Chicago"></option>
+					<option value="Chicago"></option>
+				</datalist>*@
+@*
+				<select class="js-example-basic-single" name="state">
+					<option value="AL">Alabama</option>
+					<option value="AL">Alabama</option>
+					<option value="AL">Alabama</option> 
+					<option value="WY">Wyoming</option>
+				</select>*@
+
+				<div class="col-12">
+					<button class="btn btn-primary" type="submit">Update</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+
+				@section Scripts{
+
+					<script>
+
+		$(document).ready(function () {
+			$('.js-example-basic-single').select2();
+		});
+
+		$('#datetimepickerk').datetimepicker('update', new Date());
+
+
+		$("#UnitPrice").keyup(function (event) {
+
+			// skip for arrow keys
+			if (event.which >= 37 && event.which <= 40) return;
+
+			// format number
+			$(this).val(function (index, value) {
+				return value
+					.replace(/\D/g, "")
+					.replace(/\B(?=(\d{3})+(?!\d))/g, ",")
+					;
+			});
+		});
+
+						function unitType(){
+
+							var data = document.querySelector('.sumo_UnitType .optWrapper > ul > li.selected > label').textContent;
+							// Show Lease Divs
+							document.getElementById('hide1').style.display = data == "LeaseHold" ? 'block' : 'none';
+							document.getElementById('hide2').style.display = data == "LeaseHold" ? 'block' : 'none';
+							// Update Current Datetime On Lease From & To
+							$('#datetimepicker').datetimepicker('update', new Date());
+							$('#datetimepickerv').datetimepicker('update', new Date());
+
+			//if (data == "LeaseHold") {
+							//	document.getElementById('hide1').style.display = 'block';
+							//	document.getElementById('hide2').style.display = 'block';
+							//}
+
+						}
+ 
+						
+
+		//$("#UnitFloorNumber, #UnitNumber").keypress(function (e) {
+		// $("#UnitFloorNumber").keypress(function (e) {
+		// 					//if the letter is not digit then display error and don't type anything
+		// 					if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+		// 						//display error message
+		// 						//$("#uferrmsg").html("Numbers Only").show().fadeOut("slow");
+		// 						$("#uferrmsg").html("Numbers Only").show().fadeOut(3000);
+		// 						return false;
+		// 					}
+		// 				});
+
+		// $("#UnitNumber").keypress(function (e) {
+		// 	if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+		// 		$("#unerrmsg").html("Numbers Only").show().fadeOut(3000);
+		// 		return false;
+		// 	}
+		// });
+
+		$("#NumberOfBedRoom").keypress(function (e) {
+			if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+				$("#beerrmsg").html("Numbers Only").show().fadeOut(3000);
+				return false;
+			}
+		});
+
+		$("#NumberOfBathroom").keypress(function (e) {
+			if (e.which != 8 && e.which != 0 && (e.which < 48 || e.which > 57)) {
+				$("#baerrmsg").html("Numbers Only").show().fadeOut(3000);
+				return false;
+			}
+		});
+					</script>
+				}

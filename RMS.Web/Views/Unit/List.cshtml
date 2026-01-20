@@ -1,0 +1,78 @@
+﻿@{
+	ViewData["Title"] = "List";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	ResidencesList rl = ViewBag.residenceLists;
+}
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">All Active Residencies</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Units</a></li>
+			<li class="breadcrumb-item active" aria-current="page">List</li>
+		</ol>
+	</div>
+</div>
+
+
+@if (rl.Error == null)
+{
+	@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+	<div class="row row-sm">
+		@{
+			int tempData = 0;
+		}
+		@foreach (var item in rl.Items)
+		{
+			var activeBuilding = item.ResBuilding.Where(x => x.Status == StatusModel.Active && x.IsUnitCreated == true).Count();
+			if(activeBuilding > 0){ tempData += activeBuilding; }
+			if (item.Status == StatusModel.Active && activeBuilding > 0)
+			{
+				if (ViewBag.role == "ManagementAdmin")
+				{
+					if (item.ResidenceId == @ViewBag.ResidenceId)
+					{
+						<div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
+							<div class="card">
+								<div class="card-body">
+									<h5 class="card-title mb-3">@item.ResidenceName</h5>
+									<h6 class="card-subtitle mb-2 text-muted">No Of Active Buildings : <span class="badge bg-primary text-white tx-11">@activeBuilding</span></h6>
+									<a asp-controller="Unit" asp-action="ViewBuilding" asp-route-rId="@item.ResidenceId" class="btn ripple btn-primary">View Building</a>
+								</div>
+							</div>
+						</div>
+					}
+				}
+				else
+				{
+					<div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
+						<div class="card">
+							<div class="card-body">
+								<h5 class="card-title mb-3">@item.ResidenceName</h5>
+								<h6 class="card-subtitle mb-2 text-muted">No Of Active Buildings : <span class="badge bg-primary text-white tx-11">@activeBuilding</span></h6>
+								<a asp-controller="Unit" asp-action="ViewBuilding" asp-route-rId="@item.ResidenceId" class="btn ripple btn-primary">View Building</a>
+							</div>
+						</div>
+					</div>
+				}
+
+				
+			}
+		}
+		@if(tempData == 0){
+			<div class="main-error-wrapper wrapper-1 page page-h">
+				<h1 class="">No Record Found <span class="tx-20">.</span></h1>
+			</div>
+		}
+	</div>
+}
+else
+{
+	<div class="main-error-wrapper wrapper-1 page page-h">
+		<h1 class="">@rl.Error.Message<span class="tx-20">@rl.Error.Code</span></h1>
+	</div>
+}

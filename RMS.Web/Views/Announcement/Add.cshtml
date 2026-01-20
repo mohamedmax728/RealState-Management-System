@@ -1,0 +1,231 @@
+﻿@model RMS.Utility.Models.AnnouncementVM
+@{
+	ViewData["Title"] = "Add";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	RMS.Web.UsersList ul = ViewBag.usersList;
+	ResidenceRequest unl = ViewBag.UnitList;
+}
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">Add Announcement</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Announcement</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Add</li>
+		</ol>
+	</div>
+</div>
+<!-- /breadcrumb -->
+<div class="row">
+
+	<div class="col-lg-12 col-md-12">
+		<div class="card">
+			@*<div class="card-header">
+			<h3 class="card-title">Create New User</h3>
+			</div>*@
+			<div class="card-body">
+				@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+
+				<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+					<div class="row col-md-12" style="margin-bottom:-20px;">
+						<div class="card-header">
+							<h3 class="card-title">Announcement Information</h3>
+						</div>
+					</div>
+
+					<input asp-for="AnnouncementId" type="hidden" id="AnnouncementId" name="AnnouncementId" />
+					<div class="col-md-4">
+						<label class="form-label">Title <span class="mx-2 text-danger">*</span></label>
+						<input type="text" asp-for="Title" id="Title" class="form-control" placeholder="Enter Title" required>
+					</div>
+					@if (Model.AnnouncementId != Guid.Empty)
+					{
+						<div class="col-md-4">
+							<label class="form-label">Announcement Type <span class="mx-2 text-danger">*</span></label>
+							<select asp-for="AnnouncementType" id="AnnouncementType" class="SlectBox form-control" required>
+								<option value="@AnnouncementTypeModel.AnnouncementNill">@AnnouncementTypeModel.AnnouncementNill</option>
+								<option value="@AnnouncementTypeModel.Announcement">@AnnouncementTypeModel.Announcement</option>
+								<option value="@AnnouncementTypeModel.Notice">@AnnouncementTypeModel.Notice</option>
+
+							</select>
+						</div>
+					}
+					else
+					{
+						<div class="col-md-4">
+							<label class="form-label">Announcement Type  <span class="mx-2 text-danger">*</span></label>
+							<select asp-for="AnnouncementType" id="AnnouncementType" class="SlectBox form-control" required>
+								<option value="" selected disabled>Select Announcement Type</option>
+								<option value="@AnnouncementTypeModel.Announcement">@AnnouncementTypeModel.Announcement</option>
+								<option value="@AnnouncementTypeModel.Notice">@AnnouncementTypeModel.Notice</option>
+							</select>
+						</div>
+					}
+					<div class="col-md-4">
+						<label class="form-label">Documents</label>
+						<input type="file" asp-for="AnnouncementDocs" id="AnnouncementDocs" accept="image/*" class="form-control" multiple>
+					</div>
+					@if (Model.Building != Guid.Empty)
+					{
+						<div class="col-md-4">
+							<label class="form-label">Building  </label>
+							<select asp-for="Building" id="Building" onchange="fununitcall()" class="SlectBox form-control">
+								<option value="">All Building</option>
+
+								@foreach (var item in unl.ResBuilding)
+								{
+
+									<option value="@item.BuildingId">@item.BuildingName (@item.BuildingPrefix)</option>
+
+								}
+
+							</select>
+						</div>
+					}
+					else
+					{
+						<div class="col-md-4">
+							<label class="form-label">Building <span class="mx-2 text-danger">*</span></label>
+							<select asp-for="Building" id="Building" onchange="fununitcall()" class="SlectBox form-control" required>
+								<option value="">All Building</option>
+								@if (ul != null)
+								{
+									@foreach (var item in unl.ResBuilding)
+									{
+
+										<option value="@item.BuildingId">@item.BuildingName (@item.BuildingPrefix)</option>
+
+									}
+
+								}
+
+							</select>
+						</div>
+					}
+
+
+
+					<div class="col-md-4">
+						<label class="form-label">Unit   </label>
+						<select  asp-for="Unit" id="Unit" name="Unit" class="form-control">
+							<option value="">All Unit</option>
+
+
+						</select>
+
+					</div>
+					 
+					@* @if (Model.AnnouncementId != Guid.Empty)
+					{
+						<div class="col-md-4">
+							<label class="form-label">Users <span class="mx-2 text-danger">*</span></label>
+							<select multiple="multiple" asp-for="Users" id="Users" onchange="console.log($(this).children(':selected').length)" class="selectsum2" required>
+
+								@foreach (var item in ul.Items)
+								{
+									if (Model.Users != null)
+									{
+										foreach (var user in Model.Users)
+										{
+											if (item.UserId == user.ToString() )
+											{
+												<option value="@item.UserId" selected>@item.FirstName @item.LastName @item.NRIC @item.Passport</option>
+											}
+										}
+									}
+									else
+									{
+										<option value="@item.UserId">@item.FirstName @item.LastName @item.NRIC @item.Passport</option>
+									}
+
+								}
+							</select>
+						</div>
+					}
+					else
+					{
+						<div class="col-md-4">
+							<label class="form-label">Users <span class="mx-2 text-danger">*</span></label>
+							<select multiple="multiple" asp-for="Users" id="Users" onchange="console.log($(this).children(':selected').length)" class="selectsum2" required>
+								@foreach (var item in ul.Items)
+								{ 
+
+									<option value="@item.UserId">@item.FirstName @item.LastName @item.NRIC @item.Passport</option>
+								}
+							</select>
+						</div>
+					} *@
+
+
+					<div class="col-md-12">
+						<label class="form-label">Description</label>
+						<textarea id="Description" class="form-control" asp-for="Description" minlength="10" maxlength="200" required></textarea>
+					</div>
+
+					<div class="col-12">
+						<button class="btn btn-primary" type="submit">
+							@if (Model.AnnouncementId == Guid.Empty)
+							{
+								<span>Submit</span>
+							}
+							else
+							{
+								<span>Update</span>
+							}
+						</button>
+					</div>
+				</form>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript">
+	function popupcall(img, date) {
+		$('#proofdate').text(date);
+		document.getElementById("proofimg").src = "data:image;base64," + img;
+	}
+
+	function fununitcall() {
+		var value = 0;
+		if ($('#Building').val() != "") {
+			value = $('#Building').val();
+		}
+
+		$.ajax({
+			type: "POST",
+			url: "AjaxMethod",
+			data: { buildingId: value },
+			success: function (response) {
+
+				PopulateDropDown('#Unit', response);
+			},
+			failure: function (response) {
+				alert(response.responseText);
+			},
+			error: function (response) {
+				alert(response.responseText);
+			}
+		});
+	}
+
+	function PopulateDropDown(dropDownId, list) {
+		$("#Unit").html('');
+		$("#Unit").append('<option value="0">All Unit</option>');
+		if (list != null && list.length > 0) {
+
+			for (let i = 0; i < list.length; i++) {
+
+				$("#Unit").append('<option value="' + list[i].unitId + '">' + list[i].unitPrefix + '</option>');
+
+			}
+
+		}
+	}
+</script>

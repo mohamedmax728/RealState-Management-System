@@ -1,0 +1,172 @@
+﻿@model RMS.Utility.Models.AccountsVM
+@{
+    ViewData["Title"] = "Account List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+	AccountsList al = ViewBag.accountsList;
+}
+
+ 
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">All Account</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Account</a></li>
+			<li class="breadcrumb-item active" aria-current="page">List</li>
+		</ol>
+	</div>
+</div>
+<!-- /breadcrumb -->
+
+<div class="row">
+	<div class="col-12 col-sm-12">
+		<div class="card">
+			<div class="card-header">
+				<h4 class="card-title">Payment Request  List</h4>
+				@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+			</div>
+			 
+
+			<div class="card-body pt-0">
+				<div class="table-responsive  export-table">
+					<table id="file-datatable" class="table table-bordered text-nowrap key-buttons border-bottom">
+						<thead>
+							<tr>
+
+								<th class="border-bottom-0">#</th>
+								<th class="border-bottom-0">Unit</th>
+								<th class="border-bottom-0">Title</th>
+								<th class="border-bottom-0">Payment For</th>
+								<th class="border-bottom-0">Date</th>							 					
+								<th class="border-bottom-0">Paid</th>
+								<th class="border-bottom-0">Status</th>
+								<th class="border-bottom-0">Proof</th>
+								<th class="border-bottom-0">Action</th>
+							</tr>
+						</thead>
+						<tbody>
+							@if (al.Items != null)
+							{
+								int count = 0;
+								foreach (var item in al.Items)
+								{
+									count++;
+
+											byte[] bytes = item.PaymentProof.ToByteArray();
+									<tr>
+										<td>@count</td>
+										<td><b>@item.Repeat</b></td>
+										<td><b>@item.FeeTitle</b></td>
+										<td>@item.PaymentFor </td>
+										<td>@item.DateCreated </td>									 
+										<td>RM @item.Fees </td>
+										 
+										<td>@item.PaymentStatus </td>
+										<td>
+											@if (bytes.Length != 0)
+											{
+
+												<a class="btn ripple btn-teal" data-bs-target="#samcount" onclick="popupcallProof('@System.Convert.ToBase64String(@bytes)')" data-bs-toggle="modal" href="">View Proof</a>
+											}
+										</td>
+										<td>
+											<a class="btn btn-success btn-sm br-5 me-2" data-bs-target="#Vertically" data-bs-toggle="modal" onclick="popupcall('@item.AccountsId')" href="">
+												<i>
+													<svg class="table-edit" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg>
+												</i>
+											</a>
+										</td>
+									</tr>
+								}
+							}
+
+							 
+
+						</tbody>
+					</table>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>
+
+<!-- Vertically centered modal -->
+<div class="modal fade" id="Vertically">
+	<div class="modal-dialog modal-dialog-centered" role="document">
+		<div class="modal-content modal-content-demo">
+			<div class="modal-header">
+				<h6 class="modal-title">Confirmation</h6><button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<form asp-action="AdminUpdatestatus" asp-asp-controller="Account" method="post">
+				<div class="modal-body">
+					<div class="col-md-12">
+						<label class="form-label">Payment Status  <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="VerifiedAdminStatus" id="VerifiedAdminStatus" class="SlectBox form-control" required>
+							<option value="" selected disabled>Select Status</option>
+							<option value="@AdminpaymentStatusModel.PaymentVerified"> Verified</option>
+							<option value="@AdminpaymentStatusModel.PaymentRejected"> Rejected</option>
+							 
+						</select>
+					</div>
+				</div>
+				<div class="modal-footer">
+					<input asp-for="AccountsId" type="hidden" id="AccountsIds" name="AccountsId" />					 
+					<button class="btn ripple btn-primary" type="submit">Update Status</button>
+					<button class="btn ripple btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+<!--End Vertically centered modal -->
+<div class="modal fade" id="samcount">
+	<div class="modal-dialog" role="document">
+		<div class="modal-content modal-content-demo">
+			<div class="modal-header">
+				<h6 class="modal-title">Proof</h6><button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<div class="modal-body">
+
+
+				<img id="proofimg" />
+				<div class="text-container">
+
+					<p>Capture by MY Home APP</p>
+				</div>
+
+			</div>
+			<div class="modal-footer">
+
+				<button class="btn ripple btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+
+<script type="text/javascript" src="https://ajax.googleapis.com/ajax/libs/jquery/1.8.3/jquery.min.js"></script>
+<script type="text/javascript">
+	function popupcall(data) {
+
+		document.getElementById("AccountsIds").value = data;
+
+	}
+	function popupcallProof(img) {
+		document.getElementById("proofimg").src = "data:image;base64," + img;
+	}
+	function FunPaymentForDepositFees(selectObject) {
+		var value = selectObject.value;
+		console.log(value);
+		if (value == "FacilityDepositFees") {
+			document.getElementById('targetid').style.display = 'block';
+			document.getElementById("targetid").required = true;
+		}
+		else {
+			document.getElementById('targetid').style.display = 'none';
+			document.getElementById("targetid").required = false;
+		}
+	}
+
+</script>

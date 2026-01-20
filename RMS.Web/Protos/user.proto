@@ -1,0 +1,73 @@
+syntax = "proto3";
+import "Protos/utility.proto";
+import "google/protobuf/wrappers.proto";
+
+option csharp_namespace = "RMS.Web";
+
+package user;
+
+service RpcUser {
+	rpc InsertUser (UserRequest) returns (UserResponse);
+	rpc UpdateUser (UserRequest) returns (UserResponse);
+	rpc DeleteUser (UserLookupModel) returns (UserResponse);
+	rpc GetUserById (UserLookupModel) returns (UserRequest);
+	rpc GetAllUsers (utility.Empty) returns (UsersList);
+	rpc GetAllResidentUsers (ResidenceUserLookupModel) returns (UsersList);
+}
+
+message UserResponse {
+	string Response = 1;
+	bool IsOk = 2;	
+	utility.ErrorModel Error = 3;
+}
+
+message UserRequest {
+	string UserId = 1;
+	string FirstName = 2;
+	string LastName = 3;
+	string DOB = 4;
+    string Email = 5;
+    string RegisteredHostName = 6;
+	utility.GenderModel Gender = 7;
+	utility.StatusModel Status = 8;
+	repeated utility.AccountRoleModel Role = 9;
+	optional google.protobuf.StringValue Occupation = 10;
+    optional google.protobuf.StringValue NRIC = 11;
+    optional google.protobuf.StringValue Passport = 12;
+	string PhoneNumber = 13;
+	bytes ProfilePicture = 14; 
+	string CreatedBy = 15;
+	optional google.protobuf.StringValue BankName = 16;
+	optional google.protobuf.StringValue AccountNumber = 17;
+	optional google.protobuf.StringValue AccountHolderName = 18;
+	optional google.protobuf.StringValue RegisteredIP = 19;
+	optional google.protobuf.StringValue LastLoginIP = 20;
+	optional google.protobuf.StringValue LastLogin = 21;
+	int32 IsPasswordFormat = 22;
+	string LastPasswordUpdated = 23;
+	bool Terms = 24;
+	string DateCreated = 25;
+	string DateModified = 26;
+	utility.ErrorModel Error = 27;
+	utility.NationalityModel Nationality = 28;
+	string ModifiedBy = 29;
+	optional google.protobuf.StringValue ModifiedIP = 30;
+	optional google.protobuf.StringValue ModifiedHostName = 31;
+	int32 ModifiedCount = 32;
+	string ResidenceId = 33;
+	string ResidenceName = 34;
+	optional google.protobuf.StringValue ParkingLotNo = 35;
+}
+
+message UserLookupModel {
+	string UserId = 1;
+}
+
+message ResidenceUserLookupModel {
+	string ResidenceId = 1;
+}
+
+message UsersList {
+	repeated UserRequest Items = 1;
+	utility.ErrorModel Error = 2;
+}

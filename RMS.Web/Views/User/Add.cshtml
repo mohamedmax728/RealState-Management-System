@@ -1,0 +1,254 @@
+﻿@model RMS.Utility.Models.UserVM
+@{
+	ViewData["Title"] = "Add";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	RMS.Web.ResidencesList rl = ViewBag.residenceList;
+}
+
+	<!-- breadcrumb -->
+	<div class="breadcrumb-header justify-content-between">
+		<div class="left-content">
+		  <span class="main-content-title mg-b-0 mg-b-lg-1">Add User</span>
+		</div>
+		<div class="justify-content-center mt-2">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Users</a></li>
+				<li class="breadcrumb-item active" aria-current="page">Add</li>
+			</ol>
+		</div>
+	</div>
+	<!-- /breadcrumb -->
+<div class="row">
+	<div class="col-lg-12 col-md-12">
+		<div class="card">
+			@*<div class="card-header">
+				<h3 class="card-title">Create New User</h3>
+			</div>*@
+			<div class="card-body">
+				@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+
+				<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+					<div class="row col-md-12" style="margin-bottom:-20px;">
+						<div class="card-header">
+							<h3 class="card-title">Personal Information</h3>
+						</div>
+					</div>
+
+					<input asp-for="UserId" type="hidden" id="UserId" name="UserId" />
+
+					<div class="col-md-3">
+					  <label class="form-label">First Name <span class="mx-2 text-danger">*</span></label>
+					  <input type="text" asp-for="FirstName" id="FirstName" class="form-control" placeholder="Enter First Name" required>
+					</div>
+					<div class="col-md-3">
+					  <label class="form-label">Last Name <span class="mx-2 text-danger">*</span></label>
+					  <input type="text" asp-for="LastName" id="LastName" class="form-control" placeholder="Enter Last Name" required>
+					</div>
+					<div class="col-md-3">
+					  <label class="form-label">NRIC</label>
+					  <input type="number" asp-for="NRIC" id="NRIC" class="form-control" placeholder="Enter NRIC Number">
+					</div>
+					<div class="col-md-3">
+					  <label class="form-label">Passport</label>
+					  <input type="text" asp-for="Passport" id="Passport"  class="form-control" placeholder="Enter Passport Number">
+					</div>
+					<div class="col-md-3">
+					  <label class="form-label">Email Address <span class="mx-2 text-danger">*</span></label>
+					  <div class="input-group">
+						<span class="input-group-text" >&#x40;</span>
+						<input type="email" asp-for="Email" id="Email" class="form-control" placeholder="Enter Email Address" required>
+					  </div>
+					</div>
+					<div class="col-md-3">
+					  <label class="form-label">Date Of Birth <span class="mx-2 text-danger">*</span></label>
+					  <div class="input-group">
+							<div class="input-group-text">
+								<i class="far fa-calendar"></i>
+							</div>
+							<input class="form-control" id="dateMask" asp-for="DOB" type="text" placeholder="DD/MM/YYYY">
+						</div>
+					</div>	
+					@if(Model.UserId != Guid.Empty){
+					<div class="col-md-3">
+					<label class="form-label">Gender <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="Gender" id="Gender" class="SlectBox form-control" required>
+					   <option value="@GenderModel.Male">@GenderModel.Male</option>
+					   <option value="@GenderModel.Female">@GenderModel.Female</option>
+					   <option value="@GenderModel.NotMentioned">Others</option>
+					</select>
+					</div>
+					}
+					else
+					{
+						<div class="col-md-3">
+						<label class="form-label">Gender <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="Gender" id="Gender" class="SlectBox form-control" required>
+						   <option value="" selected disabled>Select Gender</option>
+						   <option value="@GenderModel.Male">@GenderModel.Male</option>
+						   <option value="@GenderModel.Female">@GenderModel.Female</option>
+								<option value="@GenderModel.NotMentioned">Others</option>
+						</select>
+						</div>
+					}
+				<div class="col-md-3">
+					  <label class="form-label">Phone Number <span class="mx-2 text-danger">*</span></label>
+					  <div class="input-group telephone-input" style="display:block;">
+							<input class="form-control" type="number" asp-for="PhoneNumber" id="mobile-number" placeholder="e.g. +60 12 3456 7890" style="width:100%;">
+						</div>
+					</div>
+					@if(Model.UserId != Guid.Empty){
+					<div class="col-md-3">
+					<label class="form-label">Nationality <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="Nationality" id="Nationality" class="SlectBox form-control" required>
+								<option value="@NationalityModel.Malaysian">Malaysian</option>
+								<option value="@NationalityModel.NonMalaysian">Non Malaysian</option>
+					</select>
+					</div>
+
+				}
+				else
+				{
+					<div class="col-md-3">
+					<label class="form-label">Nationality <span class="mx-2 text-danger">*</span></label>
+					<select asp-for="Nationality" id="Nationality" class="SlectBox form-control" required>
+					   <option value="" selected disabled>Select Nationality</option>
+								<option value="@NationalityModel.Malaysian">Malaysian</option>
+								<option value="@NationalityModel.NonMalaysian">Non Malaysian</option>
+					</select>
+					</div>
+				}
+				<div class="col-md-3">
+					  <label class="form-label">Occupation (or) Position</label>
+						<input type="text" asp-for="Occupation" id="Occupation" class="form-control" placeholder="Enter Occupation (or) Position">
+					</div>
+					@*<div class="col-md-3">
+					  <label class="form-label">Profile Picture</label>
+					  <input type="file" asp-for="ProfilePicture" id="ProfilePicture" class="form-control">
+					</div>*@
+					 
+					<div class="row col-md-12" style="margin-bottom:-20px; margin-top:10px;">
+						<div class="card-header">
+							<h3 class="card-title">Account Permissions</h3>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+					<label class="form-label">Account Role <span class="mx-2 text-danger">*</span></label>
+					<select multiple="multiple" asp-for="Role" id="Role" onchange="console.log($(this).children(':selected').length)" class="selectsum2" required>
+					   @*<option value="">Select Account Role</option>*@
+					   @* <option value="@AccountRoleModel.SuperAdministrator">@AccountRoleModel.SuperAdministrator</option> *@
+					   <option value="@AccountRoleModel.ManagementAdmin">Management Admin</option>
+					   <option value="@AccountRoleModel.SecurityGuard">Guard</option>
+					   <option value="@AccountRoleModel.User">@AccountRoleModel.User</option>
+					   <option value="@AccountRoleModel.Technician">@AccountRoleModel.Technician</option>
+					</select>
+					</div>
+					
+					@if(Model.UserId != Guid.Empty){
+						<div class="col-md-4">
+							<label class="form-label">Status <span class="mx-2 text-danger">*</span></label>
+							<select asp-for="Status" id="Status" class="SlectBox form-control" required>
+								<option value="@StatusModel.Active">@StatusModel.Active</option>
+								<option value="@StatusModel.Suspended">@StatusModel.Suspended</option>
+							</select>
+						</div>
+					}
+
+					@if (@ViewBag.Role == "SuperAdministrator")
+					{
+						@if (Model.UserId != Guid.Empty)
+						{
+							<div class="col-md-4">
+								<label class="form-label">Residences <span class="mx-2 text-danger">*</span></label>
+								<select asp-for="ResidenceId" id="ResidenceId" class="SlectBox form-control" required>
+									<option value="@Model.ResidenceId" disabled>@Model.ResidenceName</option>
+									@foreach (var item in rl.Items)
+									{
+										if (item.Status == StatusModel.Active)
+										{
+											<option value="@item.ResidenceId">@item.ResidenceName</option>
+										}
+									}
+								</select>
+							</div>
+						}
+						else
+						{
+							<div class="col-md-4">
+								<label class="form-label">Residences <span class="mx-2 text-danger">*</span></label>
+								<select asp-for="ResidenceId" id="ResidenceId" class="SlectBox form-control" required>
+									<option value="" selected disabled>Select Residence</option>
+									@if (rl.Items != null)
+									{
+										foreach (var item in rl.Items)
+										{
+											if (item.Status == StatusModel.Active)
+											{
+												<option value="@item.ResidenceId">@item.ResidenceName</option>
+											}
+										}
+
+									}
+
+								</select>
+							</div>
+						}
+					}
+					else
+					{
+						<input asp-for="ResidenceId" type="hidden" id="ResidenceId" name="ResidenceId" value="@ViewBag.ResidenceId" />
+					}
+
+				
+@* 
+					<div class="col-md-4">
+						<label class="form-label">Parking Lot</label>
+						<input type="text" asp-for="ParkingLotNo" id="ParkingLotNo" class="form-control" placeholder="Enter Parking Lot">
+					</div> *@
+					
+
+					<div class="row col-md-12" style="margin-bottom:-20px; margin-top:10px;">
+						<div class="card-header">
+							<h3 class="card-title">Bank Details</h3>
+						</div>
+					</div>
+
+					<div class="col-md-4">
+					  <label class="form-label">Bank Name</label>
+					  <input type="text" asp-for="BankName" id="BankName" class="form-control" placeholder="Enter Bank Name">
+					</div>
+					<div class="col-md-4">
+					  <label class="form-label">Account Number</label>
+					  <input type="text" asp-for="AccountNumber" id="AccountNumber" class="form-control" placeholder="Enter Account Number">
+					</div>
+					<div class="col-md-4">
+					  <label class="form-label">Account Holder Name</label>
+					  <input type="text" asp-for="AccountHolderName" id="AccountHolderName" class="form-control" placeholder="Enter Account Holder Name">
+					</div>
+
+					<div class="col-12">
+					  <div class="form-check">
+						<input class="form-check-input" asp-for="Terms" id="Terms"  type="checkbox" required>
+						  Agree to terms and conditions
+					  </div>
+					</div>
+					<div class="col-12">
+					  <button class="btn btn-primary" type="submit">
+						 @if (Model.UserId == Guid.Empty)
+						 {
+						 	<span>Submit</span>
+						 }
+						 else
+						 {
+						 	<span>Update</span>
+						 }
+					  </button>
+					</div>
+				  </form>
+			</div>
+		</div>
+	</div>
+</div>
+

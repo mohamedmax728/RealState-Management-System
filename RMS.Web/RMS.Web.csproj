@@ -1,0 +1,77 @@
+﻿<Project Sdk="Microsoft.NET.Sdk.Web">
+
+  <PropertyGroup>
+    <TargetFramework>net6.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <None Remove="Protos\accounts.proto" />                 
+    <None Remove="Protos\announcement.proto" />             
+    <None Remove="Protos\authentication.proto" />           
+    <None Remove="Protos\building.proto" />                 
+    <None Remove="Protos\checkpoint.proto" />               
+    <None Remove="Protos\complaint.proto" />                
+    <None Remove="Protos\dashboard.proto" />                
+    <None Remove="Protos\docbanner.proto" />                
+    <None Remove="Protos\facility.proto" />                 
+    <None Remove="Protos\facilitybooking.proto" />          
+    <None Remove="Protos\management.proto" />               
+    <None Remove="Protos\providerservice.proto" />          
+    <None Remove="Protos\residence.proto" />                
+    <None Remove="Protos\slot.proto" />                     
+    <None Remove="Protos\technician.proto" />               
+    <None Remove="Protos\unit.proto" />                     
+    <None Remove="Protos\user.proto" />                     
+    <None Remove="Protos\utility.proto" />                  
+    <None Remove="Protos\visitor.proto" />                  
+    <None Remove="Protos\inquiry.proto" />                  
+    <None Remove="Protos\commitee.proto" />                 
+  </ItemGroup>                                              
+
+  <ItemGroup>
+    <PackageReference Include="Google.Protobuf" Version="3.22.0" />
+    <PackageReference Include="Grpc.AspNetCore" Version="2.51.0" />
+    <PackageReference Include="Grpc.Net.Client" Version="2.51.0" />
+    <PackageReference Include="Grpc.Tools" Version="2.51.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Razor.RuntimeCompilation" Version="6.0.4" />
+    <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="6.0.16" />
+    <PackageReference Include="Newtonsoft.Json" Version="13.0.2" />
+    <PackageReference Include="Swashbuckle.AspNetCore" Version="6.5.0" />
+	  <PackageReference Include="QRCoder" Version="1.4.1" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\RMS.Utility\RMS.Utility.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Protobuf Include="Protos\accounts.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\announcement.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\authentication.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\building.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\checkpoint.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\complaint.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\dashboard.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\docbanner.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\facility.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\facilitybooking.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\management.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\providerservice.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\residence.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\slot.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\technician.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\unit.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\user.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\utility.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\visitor.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\inquiry.proto" GrpcServices="Client" />
+    <Protobuf Include="Protos\commitee.proto" GrpcServices="Client" />
+  </ItemGroup>
+
+</Project>

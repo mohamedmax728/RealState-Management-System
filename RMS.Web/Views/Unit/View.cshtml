@@ -1,0 +1,237 @@
+﻿@{
+	ViewData["Title"] = "Add";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+	ResidenceRequest rr = ViewBag.residenceInfo;
+}
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">Create Unit</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Units</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Add</li>
+		</ol>
+	</div>
+</div>
+
+
+@if (rr.Error == null)
+{
+	@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+
+	<div class="row row-sm">
+		@{var b = 1;}
+		
+			@if (rr.Status == StatusModel.Active)
+			{
+				foreach (var building in rr.ResBuilding)
+				{
+					if (building.Status == StatusModel.Active && building.IsUnitCreated == false)
+					{
+						<div class="col-sm-12 col-md-12 col-lg-4 col-xl-4">
+							<div class="card">
+								<div class="card-body">
+									<h5 class="card-title mb-3">@rr.ResidenceName</h5>
+									<h6><strong>Building Name : </strong> @building.BuildingName</h6>
+									<h6><strong>Building Prefix : </strong> @building.BuildingPrefix</h6>
+									<h6><strong>Total No Of Floors : </strong> @building.TotalFloor</h6>
+									<h6><strong>Unit Per Floor : </strong> @building.UnitPerFloor</h6>
+
+									<button id="button_@b" class="btn ripple btn-primary" onclick="GenerateUnits('@b','@building.BuildingId','@rr.ResidenceId','@building.BuildingName','@building.BuildingPrefix','@building.TotalFloor','@building.UnitPerFloor')">Create Units</button>
+									<button id="loading_@b" class="btn btn-primary btn-loaders ms-2" disabled style='display:none;'> Generating Units <i class="fa fa-spinner fa-spin"></i></button>
+																		
+								</div>
+							</div>
+						</div>
+						b++;
+					}
+				}
+			}
+			else
+			{
+			<div class="main-error-wrapper wrapper-1 page page-h">
+				<h1 class="">No Active Residence<span class="tx-20">Found</span></h1>
+			</div>
+			}
+		
+	</div>
+}
+else
+{
+	<div class="main-error-wrapper wrapper-1 page page-h">
+		<h1 class="">@rr.Error.Message<span class="tx-20">@rr.Error.Code</span></h1>
+	</div>
+}
+
+<!-- full scree modal -->
+<div class="modal fade" id="full-screen">
+	<div class="modal-dialog modal-fullscreen" role="document">
+		<div class="modal-content modal-content-demo">
+			<div class="modal-header">
+				<h6 class="modal-title">Generated Unites</h6><button aria-label="Close" class="btn-close" data-bs-dismiss="modal" type="button"><span aria-hidden="true">&times;</span></button>
+			</div>
+			<div class="modal-body">
+				<input type="hidden" id="buildingId" />
+				<input type="hidden" id="residenceId" />
+				<h5 id="buildingName" style="font-weight:bolder; padding-left:15px;"></h5>
+
+				<div class="col-lg-12 col-md-12 row" id="output"></div>
+			</div>
+			<div class="modal-footer">
+				<button id="mbutton" class="btn ripple btn-primary" onclick="CreateUnit(document.getElementById('buildingId').value,document.getElementById('residenceId').value)">Create Unites</button>
+				<button id="mloading" class="btn btn-primary btn-loaders ms-2" disabled style='display:none;'> Creating Units Please Wait! <i class="fa fa-spinner fa-spin"></i></button>
+				<button class="btn ripple btn-secondary" data-bs-dismiss="modal" type="button">Close</button>
+			</div>
+		</div>
+	</div>
+</div>
+<!-- End full-screen modal -->
+
+
+@section Scripts{
+	
+	<script>
+
+		function GenerateUnits(BId, BuildingId, ResidenceId, BuildingName, BuildingPrefix, TotalFloor, UnitPerFloor) {
+			// Button Stuff
+			document.getElementById('button_'+BId).style.display = 'none';
+			document.getElementById('loading_' + BId).style.display = '';
+
+			// Unit Stuff
+			setTimeout(function (BId, BuildingId, ResidenceId, BuildingName, BuildingPrefix, TotalFloor, UnitPerFloor) {
+				var tmplevel = 0;
+				var BuildingName = BuildingName;
+				var BuildingPrefix = BuildingPrefix;
+				var TotalFloor = TotalFloor;
+				var UnitPerFloor = UnitPerFloor;
+				document.getElementById("output").innerHTML = '';
+				document.getElementById("buildingName").innerHTML = BuildingName;
+				document.getElementById("buildingId").value = BuildingId;
+				document.getElementById("residenceId").value = ResidenceId;
+
+				//Level Create
+				for (let level = 1; level <= TotalFloor; level++) {
+					document.getElementById("output").innerHTML += ' <div class="col-12 "> <h3 class="btn btn-primary mt-1 mb-1 me-3">    Level - ' + level + ' </h3> </div>';
+					tmplevel = level;
+					//Unit Create
+					for (let unit = 1; unit <= UnitPerFloor; unit++) {
+									if (unit <= 9) {
+							document.getElementById("output").innerHTML += ' <div class="col-6" id="' + tmplevel + unit + '" > <div class="row row-xs"> <div class="col-md-3"> <input id="unitInfo' + BuildingPrefix + level + 0 + unit + '" class="unitInfo form-control form-control-sm mg-b-20 text-center" name="' + BuildingPrefix + " - " + 0 + tmplevel + " - " + 0 + unit + '" value="' + BuildingPrefix + " - " + 0 + tmplevel + " - " + 0 + unit + '" readonly required />  </div> <div class="col-md-2"> <input class="form-control form-control-sm mg-b-20" name="BuildingPrefix" type="text" value="' + BuildingPrefix + '" readonly required/> </div> <div class="col-md-2"> <input class="form-control form-control-sm mg-b-20" name="tmplevel" type="number" value="' + 0 + tmplevel + '" readonly required /> </div> <div class="col-md-2">  <input id="unitNumber' + BuildingPrefix + level + 0 + unit + '" onchange="UpdateInput(this.value, ' + "'unitNumber" + BuildingPrefix + level + 0 + unit + "'" + ')" class="unitNumber form-control form-control-sm mg-b-20" name="' + 0 + unit + '" type="number" value="' + 0 + unit + '" readonly required /> </div> <div class="col-md-2">  <button type="button" onclick="Deleteunit(' + tmplevel.toString() + unit.toString() + "," + "'" + "unitInfo" + BuildingPrefix + level + 0 + unit + "'" + ')" class="btn btn-icon  btn-danger me-1 d-none d-sm-flex form-control-sm"><i class="fe fe-trash"></i></button> </div> </div> </div>';
+						}
+						else {
+							document.getElementById("output").innerHTML += ' <div class="col-6" id="' + tmplevel + unit + '" > <div class="row row-xs"> <div class="col-md-3"> <input id="unitInfo' + BuildingPrefix + level + unit + '" class="unitInfo form-control form-control-sm mg-b-20 text-center" name="' + BuildingPrefix + " - " + tmplevel + " - " + unit + ' " value="' + BuildingPrefix + " - " + tmplevel + " - " + unit + ' " readonly required/> </div> <div class="col-md-2"> <input class="form-control form-control-sm mg-b-20" name="BuildingPrefix" type="text" value="' + BuildingPrefix + '" readonly required /> </div> <div class="col-md-2"> <input class="form-control form-control-sm mg-b-20" name="tmplevel" type="number" value="' + tmplevel + '" readonly required /> </div> <div class="col-md-2">  <input id="unitNumber' + BuildingPrefix + level + unit + '" onchange="UpdateInput(this.value, ' + "'unitNumber" + BuildingPrefix + level + unit + "'" + ')" class="unitNumber form-control form-control-sm mg-b-20" name="' + unit + '" type="number" value="' + unit + '" readonly required /> </div> <div class="col-md-2"> <button type="button" onclick="Deleteunit(' + tmplevel.toString() + unit.toString() + "," + "'" + "unitInfo" + BuildingPrefix + level + unit + "'" + ')" class="btn btn-icon  btn-danger me-1 d-none d-sm-flex form-control-sm"><i class="fe fe-trash"></i></button> </div> </div> </div>';
+						}
+					}
+				}
+				// Load Model 
+				$('#full-screen').modal('show');
+				// Button Stuff
+				SwitchButtons(BId);
+			}, 200, BId, BuildingId, ResidenceId, BuildingName, BuildingPrefix, TotalFloor, UnitPerFloor);
+		}
+
+		function SwitchButtons(BId) {
+			document.getElementById('loading_' + BId).style.display = 'none';
+			document.getElementById('button_' + BId).style.display = '';
+		}
+
+		function Deleteunit(did,uNo) {
+			$('.col-6 .col-md-3 #' + uNo).removeClass('unitInfo');
+			document.getElementById(did).style.display = "none";
+		}
+
+		function UpdateInput(val, uNo) {
+			$("#" + uNo).val(val);
+			//document.getElementById(uNo).value = ish;
+		}
+
+		function CreateUnit(buildingId, residenceId) {
+
+			//var unitList = [];
+
+			//$('.col-6 .col-md-3 .unitInfo').each(function () {
+			//	unitList.push($(this).attr('name'))
+			//})
+
+			// Button Stuff
+			document.getElementById('mbutton').style.display = 'none';
+			document.getElementById('mloading').style.display = '';
+
+			$("#global-loader").fadeIn("slow");
+
+			var unitList = $('.col-6 .col-md-3 .unitInfo').map(function (v, k) {
+				return $(this).attr('value')
+			}).toArray();
+
+			var data = { Units: unitList, BuildingId: buildingId, ResidenceId: residenceId };
+			console.log(data);
+			$.ajax({
+				type: 'POST',
+				url: '/Unit/View',
+				data: data,
+				success: function (result) {
+					if (result.redirectUrl !== undefined) {
+						window.location.replace(result.redirectUrl);
+					} else {
+						//$('#result').html('"PassThings()" successfully called.');
+					}
+				},
+				failure: function (response) {
+					//$('#result').html(response);
+				}
+			});
+		}
+
+	</script>
+
+	@*Send List Of data from View to Controller*@
+	@*public void PassThings(List<Thing> baby, string? hola, List<BuildingVM> buildingVM)
+        {
+            var t = baby;
+        }
+
+        public class Thing
+        {
+            public int Id { get; set; }
+            public string Color { get; set; }
+        }
+
+	<script>
+		function viewBuilding() {
+			var buildingList = [];
+
+			@foreach (var buildings in rl.Items)
+			{
+				@foreach (var building in buildings.ResBuilding)
+				{
+					@:buildingList.push({ "BuildingId": "@building.BuildingId", "BuildingName": "@building.BuildingName", "BuildingPrefix": "@building.BuildingPrefix", "TotalFloor": "@building.TotalFloor", "UnitPerFloor": "@building.UnitPerFloor", "Status": "@building.Status" });
+				}
+			}
+
+			$.ajax({
+				type: 'POST',
+					url: '/Unit/BuildingList',
+				data: { buildingVM: buildingList },
+				success: function (result) {
+					//window.location.href = '/Unit/Building';
+						console.log(result);
+						if (result.redirectUrl !== undefined) {
+							window.location.replace(result.redirectUrl);
+						} else {
+							// No redirect found, do something else
+							alert("Else");
+						}
+				},
+				failure: function (response) {
+					$('#result').html(response);
+				}
+			});
+		}
+
+	</script>*@
+
+}

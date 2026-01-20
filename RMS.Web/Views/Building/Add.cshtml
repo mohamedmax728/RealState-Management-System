@@ -1,0 +1,102 @@
+﻿@model RMS.Utility.Models.BuildingVM
+@{
+    ViewData["Title"] = "Add";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">Add Building</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Buildings</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Add</li>
+		</ol>
+	</div>
+</div>
+<!-- /breadcrumb -->
+<div class="row">
+<div class="col-lg-12 col-md-12">
+	<div class="card">
+		@*<div class="card-header">
+		<h3 class="card-title">Create New User</h3>
+		</div>*@
+		<div class="card-body">
+			@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+
+			<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+				<div class="row col-md-12" style="margin-bottom:-20px;">
+					<div class="card-header">
+						<h3 class="card-title">Building Information</h3>
+					</div>
+				</div>
+
+				<input asp-for="BuildingId" type="hidden" id="BuildingId" name="BuildingId" />
+				<div class="col-md-3">
+					<label class="form-label">Building Name <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="BuildingName" id="BuildingName" class="form-control" placeholder="Enter Building Name" required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Building Prefix <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="BuildingPrefix" id="BuildingPrefix" class="form-control" placeholder="Enter Building Prefix (Ex: A, B, C)" required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Total Number of Floors <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="TotalFloor" id="TotalFloor" class="form-control" placeholder="Enter Total Floor" onpaste="return false;" ondrop="return false;" autocomplete="off" minlength="1" maxlength="2" size="40" required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Unit Per Floor <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="UnitPerFloor" id="UnitPerFloor" class="form-control" placeholder="Enter Building Name" required>
+				</div>
+
+
+				@if (Model.BuildingId != Guid.Empty)
+				{
+					<div class="col-md-3">
+						<label class="form-label">Status <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="Status" id="Status" class="SlectBox form-control" required>
+								<option value="@StatusModel.Active">@StatusModel.Active</option>
+								<option value="@StatusModel.Suspended">@StatusModel.Suspended</option>
+						</select>
+					</div>
+				}
+				else
+				{
+					<div class="col-md-3">
+						<label class="form-label">Status <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="Status" id="Status" class="SlectBox form-control" required>
+							<option value="" selected disabled>Building Status</option>
+								<option value="@StatusModel.Active">@StatusModel.Active</option>
+								<option value="@StatusModel.Suspended">@StatusModel.Suspended</option>
+						</select>
+					</div>
+				}
+
+				<div class="col-md-6">
+					<label class="form-label">Description</label>
+					<textarea id="Description" class="form-control" asp-for="Description" minlength="10" maxlength="200" required></textarea>
+				</div>
+
+				<div class="col-12">
+					<button class="btn btn-primary" type="submit">
+						@if (Model.BuildingId == Guid.Empty)
+						{
+							<span>Submit</span>
+						}
+						else
+						{
+							<span>Update</span>
+						}
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+</div>

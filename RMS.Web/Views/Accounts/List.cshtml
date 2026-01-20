@@ -1,0 +1,143 @@
+﻿@model RMS.Utility.Models.AccountsVM
+@{
+    ViewData["Title"] = "List";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+
+	AccountsList al = ViewBag.accountsList;
+	int count = 0;
+}
+
+ 
+	<!-- breadcrumb -->
+	<div class="breadcrumb-header justify-content-between">
+		<div class="left-content">
+			<span class="main-content-title mg-b-0 mg-b-lg-1">All Account</span>
+		</div>
+		<div class="justify-content-center mt-2">
+			<ol class="breadcrumb">
+				<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Account</a></li>
+				<li class="breadcrumb-item active" aria-current="page">List</li>
+			</ol>
+		</div>
+	</div>
+	<!-- /breadcrumb -->
+
+	<div class="row">
+		<div class="col-12 col-sm-12">
+			<div class="card">
+				<div class="card-header">
+					<h4 class="card-title">Accounts List</h4>
+					@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+				</div>
+				<form method="get" asp-action="List" enctype="multipart/form-data">
+					<div class="row" style="padding:30px">
+					<div class="col-md-2">
+						<label class="form-label">From Date <span class="mx-2 text-danger">*</span></label>
+						<div class="input-group">
+							<div class="input-group-text">
+								<i class="far fa-calendar"></i>
+							</div>
+							<input class="form-control" asp-for="FromDate" type="date" placeholder="DD/MM/YYYY">
+						</div>
+					</div>
+					<div class="col-md-2">
+						<label class="form-label">To Date <span class="mx-2 text-danger">*</span></label>
+						<div class="input-group">
+							<div class="input-group-text">
+								<i class="far fa-calendar"></i>
+							</div>
+							<input class="form-control" asp-for="ToDate" type="date" placeholder="DD/MM/YYYY">
+						</div>
+					</div>
+						<div class="col-md-4">
+							<label class="form-label">Payment Type  <span class="mx-2 text-danger">*</span></label>
+							<select asp-for=PaymentFor name="PaymentFor" id="PaymentFor" class="SlectBox form-control" required>
+								<option value="" selected disabled>Select Payment Type</option>
+								<option   value="@BillModel.Maintenance">@BillModel.Maintenance</option>
+								<option value="@BillModel.Renovation">@BillModel.Renovation</option>
+								<option value="@BillModel.MoveIn">@BillModel.MoveIn</option>
+								<option value="@BillModel.MoveOut">@BillModel.MoveOut</option>
+								<option value="@BillModel.FacilityDepositFees">Facility Deposit Fees</option>
+								<option value="@BillModel.FacilityUsageFees">Facility Usage Fees</option>
+								<option value="@BillModel.Panality">Other</option>
+							</select>
+						</div>
+
+
+						<div class="col-md-3">
+							<label class="form-label">Payment Status <span class="mx-2 text-danger">*</span></label>
+							<select asp-for=PaymentStatus name="PaymentStatus" id="PaymentStatus" class="SlectBox form-control" required>
+								<option value="" selected disabled>Select Payment Status</option>
+								<option   value="@PaymentStatusModel.NotPaid">Not Paid</option>
+								<option value="@PaymentStatusModel.Paid">@PaymentStatusModel.Paid</option>
+								<option value="@PaymentStatusModel.Deposit">@PaymentStatusModel.Deposit</option>
+								<option value="@PaymentStatusModel.Refunded">@PaymentStatusModel.Refunded</option>
+							</select>
+						</div>
+						<div class="col-md-1">
+							<button class="btn btn-primary" type="submit">
+								 
+									<span>Search</span>
+								 
+							</button>
+						</div>
+
+					</div>
+				</form>
+				
+
+				<div class="card-body pt-0">
+					<div class="table-responsive  export-table">
+						<table id="file-datatable" class="table table-bordered text-nowrap key-buttons border-bottom">
+							<thead>
+								<tr>
+									<th class="border-bottom-0">#</th>
+									<th class="border-bottom-0">Unit</th>
+									<th class="border-bottom-0">Fees Titile</th>
+									<th class="border-bottom-0">Payment Type</th>
+									<th class="border-bottom-0">Fees </th>
+									<th class="border-bottom-0">Description</th>
+								 
+									<th class="border-bottom-0">Status</th>
+									<th class="border-bottom-0">Action</th>
+								</tr>
+							</thead>
+							<tbody>
+								@foreach (var item in al.Items)
+							{
+								
+								count++;
+								<tr>
+									<td>@count</td>
+										<td>@item.Repeat</td>
+										<td>@item.FeeTitle</td>
+										<td>@item.PaymentFor</td>
+										<td>@item.Fees</td>
+										<td>@item.Description</td>
+										 
+										<td><span class="badge badge-success">@item.PaymentStatus</span></td>
+
+										<td class="">
+											@* <a class="btn btn-success btn-sm br-5 me-2" asp-controller="Accounts" asp-action="Add" asp-route-aId="@item.AccountsId">
+												<i>
+													<svg class="table-edit" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M3 17.25V21h3.75L17.81 9.94l-3.75-3.75L3 17.25zM5.92 19H5v-.92l9.06-9.06.92.92L5.92 19zM20.71 5.63l-2.34-2.34c-.2-.2-.45-.29-.71-.29s-.51.1-.7.29l-1.83 1.83 3.75 3.75 1.83-1.83c.39-.39.39-1.02 0-1.41z"></path></svg>
+												</i>
+											</a> *@
+											<a class="btn btn-danger btn-sm br-5" asp-controller="Accounts" asp-action="DeleteAccounts" asp-route-aId="@item.AccountsId">
+												<i>
+													<svg class="table-delete" xmlns="http://www.w3.org/2000/svg" height="20" viewBox="0 0 24 24" width="16"><path d="M0 0h24v24H0V0z" fill="none"></path><path d="M6 19c0 1.1.9 2 2 2h8c1.1 0 2-.9 2-2V7H6v12zM8 9h8v10H8V9zm7.5-5l-1-1h-5l-1 1H5v2h14V4h-3.5z"></path></svg>
+												</i>
+											</a>
+										</td>
+									</tr>
+								}
+
+
+							</tbody>
+						</table>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+ 

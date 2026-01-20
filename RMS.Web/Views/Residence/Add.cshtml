@@ -1,0 +1,371 @@
+﻿@model RMS.Utility.Models.ResidenceVM
+@{
+	ViewData["Title"] = "Add";
+	Layout = "~/Views/Shared/_Layout.cshtml";
+
+
+	RMS.Web.FacilitiesList fl = ViewBag.facilityLists;
+	RMS.Web.BuildingsList bl = ViewBag.BuildingLists;
+	RMS.Web.ManagementsList ml = ViewBag.ManagementLists;
+}
+
+<!-- breadcrumb -->
+<div class="breadcrumb-header justify-content-between">
+	<div class="left-content">
+		<span class="main-content-title mg-b-0 mg-b-lg-1">Add Residence</span>
+	</div>
+	<div class="justify-content-center mt-2">
+		<ol class="breadcrumb">
+			<li class="breadcrumb-item tx-15"><a href="javascript:void(0);">Residence</a></li>
+			<li class="breadcrumb-item active" aria-current="page">Add</li>
+		</ol>
+	</div>
+</div>
+<!-- /breadcrumb -->
+<div class="row">
+<div class="col-lg-12 col-md-12">
+	<div class="card">
+		@*<div class="card-header">
+		<h3 class="card-title">Create New User</h3>
+		</div>*@
+		<div class="card-body">
+			@await Html.PartialAsync("../Shared/_AlertMessagePartial")
+
+			<form class="row g-3" asp-action="Add" enctype="multipart/form-data">
+
+				<div class="row col-md-12" style="margin-bottom:-20px;">
+					<div class="card-header">
+						<h3 class="card-title">Residence Information</h3>
+					</div>
+				</div>
+
+				<input asp-for="ResidenceId" type="hidden" id="ResidenceId" name="ResidenceId" />
+				<div class="col-md-3">
+					<label class="form-label">Residence Name <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="ResidenceName" id="ResidenceName" class="form-control" placeholder="Enter Residence Name" required>
+				</div>
+				@if (Model.ResidenceId != Guid.Empty)
+				{
+					<div class="col-md-3">
+						<label class="form-label">Residence Type <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="ResidenceType" id="ResidenceType" class="SlectBox form-control" required>
+							<option value="@ResidenceTypeModel.Residential">@ResidenceTypeModel.Residential</option>
+							<option value="@ResidenceTypeModel.Commercial">@ResidenceTypeModel.Commercial</option>
+							<option value="@ResidenceTypeModel.MixedUse">Mixed Use</option>
+							<option value="@ResidenceTypeModel.Industrial">@ResidenceTypeModel.Industrial</option>
+							<option value="@ResidenceTypeModel.Agriculture">@ResidenceTypeModel.Agriculture</option>
+							<option value="@ResidenceTypeModel.SpecialPurpose">Special Purpose</option>
+							<option value="@ResidenceTypeModel.Individual">@ResidenceTypeModel.Individual</option>
+							<option value="@ResidenceTypeModel.Villa">@ResidenceTypeModel.Villa</option>
+						</select>
+					</div>
+				}
+				else
+				{
+					<div class="col-md-3">
+						<label class="form-label">Residence Type <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="ResidenceType" id="ResidenceType" class="SlectBox form-control" required>
+							<option value="" selected disabled>Select Residence Type</option>
+							<option value="@ResidenceTypeModel.Residential">@ResidenceTypeModel.Residential</option>
+							<option value="@ResidenceTypeModel.Commercial">@ResidenceTypeModel.Commercial</option>
+							<option value="@ResidenceTypeModel.MixedUse">Mixed Use</option>
+							<option value="@ResidenceTypeModel.Industrial">@ResidenceTypeModel.Industrial</option>
+							<option value="@ResidenceTypeModel.Agriculture">@ResidenceTypeModel.Agriculture</option>
+							<option value="@ResidenceTypeModel.SpecialPurpose">Special Purpose</option>
+							<option value="@ResidenceTypeModel.Individual">@ResidenceTypeModel.Individual</option>
+							<option value="@ResidenceTypeModel.Villa">@ResidenceTypeModel.Villa</option>
+						</select>
+					</div>
+				}
+				<div class="col-md-3">
+					<label class="form-label">Email Address <span class="mx-2 text-danger">*</span></label>
+					<div class="input-group">
+						<span class="input-group-text">&#x40;</span>
+						<input type="email" asp-for="EmailAddress" id="EmailAddress" class="form-control" placeholder="Enter Email Address" required>
+					</div>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Phone Number </label>
+					<div class="input-group telephone-input" style="display:block;">
+						<input class="form-control" type="tel" asp-for="PhoneNumber" id="mobile-number" placeholder="e.g. +60 12 3456 7890" style="width:100%;">
+					</div>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Office Number </label>
+					<input type="tel" asp-for="OfficeNumber" id="OfficeNumber" class="form-control" placeholder="Enter Office Number">
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Address Line 1 <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="Address1" id="Address1" class="form-control" placeholder="Enter Your Address" required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Address Line 2</label>
+					<input type="text" asp-for="Address2" id="Address2" class="form-control" placeholder="Enter Your Address">
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">City <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="City" id="City" class="form-control" placeholder="Enter Your City" required>
+				</div>
+
+				@if (Model.ResidenceId != Guid.Empty)
+				{
+					<div class="col-md-3">
+						<label class="form-label">State <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="State" id="State" class="SlectBox form-control" required>
+								<option value="@StateListModel.Johor">@StateListModel.Johor</option>
+								<option value="@StateListModel.Kedah">@StateListModel.Kedah</option>
+								<option value="@StateListModel.Kelantan">@StateListModel.Kelantan</option>
+								<option value="@StateListModel.KualaLumpur">Kuala Lumpur</option>
+								<option value="@StateListModel.Melaka">@StateListModel.Melaka</option>
+								<option value="@StateListModel.NegeriSembilan">Negeri Sembilan</option>
+								<option value="@StateListModel.Pahang">@StateListModel.Pahang</option>
+								<option value="@StateListModel.Perak">@StateListModel.Perak</option>
+								<option value="@StateListModel.Perlis">@StateListModel.Perlis</option>
+								<option value="@StateListModel.Penang">Penang</option>
+								<option value="@StateListModel.Sabah">@StateListModel.Sabah</option>
+								<option value="@StateListModel.Sarawak">@StateListModel.Sarawak</option>
+								<option value="@StateListModel.Selangor">@StateListModel.Selangor</option>
+								<option value="@StateListModel.Terengganu">@StateListModel.Terengganu</option>
+						</select>
+					</div>
+				}
+				else
+				{
+					<div class="col-md-3">
+						<label class="form-label">State <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="State" id="State" class="SlectBox form-control" required>
+							<option value="" selected disabled>Select State</option>
+								<option value="@StateListModel.Johor">@StateListModel.Johor</option>
+								<option value="@StateListModel.Kedah">@StateListModel.Kedah</option>
+								<option value="@StateListModel.Kelantan">@StateListModel.Kelantan</option>
+								<option value="@StateListModel.KualaLumpur">Kuala Lumpur</option>
+								<option value="@StateListModel.Melaka">@StateListModel.Melaka</option>
+								<option value="@StateListModel.NegeriSembilan">Negeri Sembilan</option>
+								<option value="@StateListModel.Pahang">@StateListModel.Pahang</option>
+								<option value="@StateListModel.Perak">@StateListModel.Perak</option>
+								<option value="@StateListModel.Perlis">@StateListModel.Perlis</option>
+								<option value="@StateListModel.Penang">Penang</option>
+								<option value="@StateListModel.Sabah">@StateListModel.Sabah</option>
+								<option value="@StateListModel.Sarawak">@StateListModel.Sarawak</option>
+								<option value="@StateListModel.Selangor">@StateListModel.Selangor</option>
+								<option value="@StateListModel.Terengganu">@StateListModel.Terengganu</option>
+						</select>
+					</div>
+				}
+
+				<div class="col-md-3">
+					<label class="form-label">Postcode <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="ZipCode" id="ZipCode" class="form-control" placeholder="Enter ZipCode" required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Country <span class="mx-2 text-danger">*</span></label>
+					<input type="text" asp-for="Country" id="Country" class="form-control" placeholder="Enter Country" value="Malaysia" required>
+				</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Price</label>
+					<input type="text" asp-for="Price" id="Price" class="form-control" placeholder="Enter Price">
+				</div>
+
+				<div class="col-md-3">
+						<label class="form-label">Subscription Start <span class="mx-2 text-danger">*</span></label>
+						<input type="text" asp-for="SubscriptionStart" id="dateMask" class="form-control" placeholder="DD/MM/YYYY" required>
+				</div>
+
+					<div class="col-md-3">
+						<label class="form-label">Subscription End <span class="mx-2 text-danger">*</span></label>
+						<input type="text" asp-for="SubscriptionEnd" id="dateMask2" class="form-control" placeholder="DD/MM/YYYY" required>
+					</div>
+
+				<div class="col-md-3">
+					<label class="form-label">Documents</label>
+					<input type="file" asp-for="ResidenceDocs" id="ResidenceDocs" class="form-control" multiple>
+				</div>
+
+				@if (Model.ResidenceId != Guid.Empty)
+				{
+					<div class="col-md-3">
+						<label class="form-label">Status <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="Status" id="Status" class="SlectBox form-control" required>
+								<option value="@StatusModel.Active">@StatusModel.Active</option>
+								<option value="@StatusModel.Suspended">@StatusModel.Suspended</option>
+						</select>
+					</div>
+				}
+				else
+				{
+					<div class="col-md-3">
+						<label class="form-label">Status <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="Status" id="Status" class="SlectBox form-control" required>
+							<option value="" selected disabled>Residence Status</option>
+								<option value="@StatusModel.Active">@StatusModel.Active</option>
+								<option value="@StatusModel.Suspended">@StatusModel.Suspended</option>
+						</select>
+					</div>
+				}
+					<div class="col-md-3">
+						<label class="form-label">Number Of Visitor Parking <span class="mx-2 text-danger">*</span></label>
+						<input type="text" asp-for="Parkingcount" id="Parkingcount" class="form-control" placeholder="Enter Parking Count" required>
+					</div>
+					<div class="col-md-3">
+						<label class="form-label">Number Of Residence Parking <span class="mx-2 text-danger">*</span></label>
+						<input type="text" asp-for="Residencecount" id="Residencecount" class="form-control" placeholder="Enter Parking Count" required>
+					</div>
+				<div class="col-md-6">
+					<label class="form-label">Description</label>
+					<textarea id="Description" class="form-control" asp-for="Description" minlength="10" maxlength="200" required></textarea>
+				</div>
+
+				<div class="row col-md-12" style="margin-bottom:-20px; margin-top:10px;">
+					<div class="card-header">
+						<h3 class="card-title">Link Property</h3>
+					</div>
+				</div>
+
+				@if (Model.ResidenceId != Guid.Empty)
+				{
+					<div class="col-md-4">
+						<label class="form-label">Buildings <span class="mx-2 text-danger">*</span></label>
+						<select multiple="multiple" asp-for="Buildings" id="Buildings" onchange="console.log($(this).children(':selected').length)" class="selectsum2" required>
+							
+							@if (Model.ResBuildingVM != null)
+							{
+								var data = bl.Items;
+
+								@foreach (var item in Model.ResBuildingVM)
+								{
+									<option value="@item.BuildingId" selected>@item.BuildingName</option>
+
+									var itemRemove = data.Single(r => r.BuildingId == item.BuildingId.ToString());
+									data.Remove(itemRemove);
+								}
+
+								@foreach (var item in data)
+								{
+									if (item.Status == StatusModel.Active && item.Residence == null)
+									{
+										<option value="@item.BuildingId">@item.BuildingName</option>						
+									}
+								}
+							}						
+							
+						</select>
+					</div>
+				}
+				else{
+					<div class="col-md-4">
+					<label class="form-label">Buildings <span class="mx-2 text-danger">*</span></label>
+						<select multiple="multiple" asp-for="Buildings" id="Buildings" onchange="console.log($(this).children(':selected').length)" class="selectsum2" required>
+							
+						@foreach (var item in bl.Items)
+						{
+							if(item.Status == StatusModel.Active && item.Residence == null)
+							{
+								<option value="@item.BuildingId">@item.BuildingName</option>
+							}
+						}
+					</select>
+				</div>
+				}
+
+				@if (Model.ResidenceId != Guid.Empty)
+				{
+					<div class="col-md-4">
+						<label class="form-label">Management Office <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="Management" id="Management" class="SlectBox form-control" required>
+							<option value="@Model.Management">@Model.ManagementName</option>
+							@foreach (var item in ml.Items)
+							{
+								if (item.Status == StatusModel.Active && item.Residence == null)
+								{
+									<option value="@item.ManagementId">@item.Name</option>
+								}
+							}
+						</select>
+					</div>
+				}
+				else
+				{
+					<div class="col-md-4">
+						<label class="form-label">Management Office <span class="mx-2 text-danger">*</span></label>
+						<select asp-for="Management" id="Management" class="SlectBox form-control" required>
+							<option value="" selected disabled>Select Management</option>
+							@foreach (var item in ml.Items)
+							{
+								if (item.Status == StatusModel.Active && item.Residence == null)
+								{
+									<option value="@item.ManagementId">@item.Name</option>
+								}
+							}
+						</select>
+					</div>
+				}
+
+				@if (Model.ResidenceId != Guid.Empty)
+				{
+					<div class="col-md-4">
+						<label class="form-label">Facilities <span class="mx-2 text-danger">*</span></label>
+						<select multiple="multiple" asp-for="Facilities" id="Facilities" onchange="console.log($(this).children(':selected').length)" class="selectsum2" required>
+							@if (Model.ResFacilityVM != null)
+							{
+								var data = fl.Items; 
+
+								@foreach (var item in Model.ResFacilityVM)
+								{
+									<option value="@item.FacilityId" selected>@item.FacilityName</option>
+									
+									var itemRemove = data.Single(r => r.FacilityId == item.FacilityId.ToString());
+									data.Remove(itemRemove);
+								}
+
+								@foreach (var item in data)
+								{
+									if(item.Status == StatusModel.Active)
+									{
+										<option value="@item.FacilityId">@item.Name</option>
+									}									
+								}
+							}						
+							
+						</select>
+					</div>
+				}
+				else{
+					<div class="col-md-4">
+					<label class="form-label">Facilities <span class="mx-2 text-danger">*</span></label>
+					<select multiple="multiple" asp-for="Facilities" id="Facilities" onchange="console.log($(this).children(':selected').length)" class="selectsum2" required>
+						
+						@foreach (var item in fl.Items)
+						{
+							if(item.Status == StatusModel.Active)
+							{
+								<option value="@item.FacilityId">@item.Name</option>
+							}
+						}
+					</select>
+				</div>
+				}	
+
+				<div class="col-12">
+					<button class="btn btn-primary" type="submit">
+						@if (Model.ResidenceId == Guid.Empty)
+						{
+							<span>Submit</span>
+						}
+						else
+						{
+							<span>Update</span>
+						}
+					</button>
+				</div>
+			</form>
+		</div>
+	</div>
+</div>
+</div>
